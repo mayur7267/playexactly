@@ -285,7 +285,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">"
 function setBg(c){ document.body.style.setProperty("--bg", c); }
 function render(html){ app.innerHTML = `<div class="stack grow fade">${html}</div>`; }
 function toast(t){ const el = document.createElement("div"); el.className = "toast"; el.textContent = t; document.body.appendChild(el); setTimeout(() => el.remove(), 2200); }
-const topBar = right => `<div class="top"><a class="logo" href="/">EXACTLY.</a><span class="sp"></span>${right || ""}</div>`;
+const topBar = right => `<div class="top"><a class="logo" href="../">EXACTLY.</a><span class="sp"></span>${right || ""}</div>`;
 
 /* ---------- 1. Intro ---------- */
 function intro(){
@@ -309,7 +309,7 @@ function intro(){
         <p class="small" style="margin-top:6px">${dare.target.kind === "tilt" ? "It uses your phone's motion sensor." : "It needs drawing the web can't score as fairly."} The other five games play right here.</p>
       </div>
       <a class="btn" href="exactly://round/${codeOf(dare)}">OPEN IN EXACTLY</a>
-      <a class="btn light" href="/">GET EXACTLY</a>`}
+      <a class="btn light" href="../">GET EXACTLY</a>`}
   `);
   const go = document.getElementById("go");
   if (go) go.onclick = () => { unlockAudio(); click(660, 0.25); play(); };
@@ -583,7 +583,7 @@ const nameField = () => `<label class="lbl" style="display:flex;flex-direction:c
 const appPitch = () => `<div class="block card" style="text-align:left;margin-top:6px">
   <div class="wide" style="font-size:18px">That was one of nine.</div>
   <p class="small" style="margin-top:6px">Exactly is nine tiny games a day, the same for everyone: time, colour, angles, counting, rhythm and more. Three minutes.</p>
-  <a class="btn" href="/" style="margin-top:12px;min-height:52px">GET EXACTLY</a></div>`;
+  <a class="btn" href="../" style="margin-top:12px;min-height:52px">GET EXACTLY</a></div>`;
 
 intro();
 </script>
