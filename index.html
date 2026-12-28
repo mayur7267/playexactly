@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exactly website</title>
+<meta name="claude:search" content="The product website for Exactly, a daily game of nine tiny tests of your senses: time, colour, angle, tilt, halves, counting, balance, length and rhythm. A playable phone in the first screen lets you try three real rounds and get a score. Flat poster style with ink outlines, offset shadows and bright colour blocks; a landing page and app marketing site.">
+<meta name="description" content="Nine tiny games a day that test the senses you use without thinking. Three minutes, the same set for everyone, scored on how close you get.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --paper:light-dark(#F3EEE3,#19181F);--card:light-dark(#FFFBF3,#29272F);--ink:light-dark(#151413,#F3EEE3);
+  --fix:#151413;--cream:#FFFBF3;
+  --tomato:#FF5B37;--violet:#9C7CFF;--sun:#FFC83D;--mint:#2EC892;--blue:#4C86FF;--pink:#FF94C9;--lime:#B9E14B;--orange:#FF9B30;--sky:#5BD0F2;--orchid:#E07CF0;
+  --wide:"Archivo",system-ui,sans-serif;--text:"Inter",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.55 var(--text);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.wide{font-family:var(--wide);font-stretch:125%;font-weight:900;line-height:1.05;margin:0}
+h1{font-size:clamp(40px,6.2vw,76px);letter-spacing:-.01em}
+h2{font-size:clamp(32px,4.4vw,52px)}
+h3{font-size:20px}
+p{margin:0}
+a{color:inherit}
+.num{font-family:var(--wide);font-stretch:62%;font-weight:900;font-variant-numeric:tabular-nums;line-height:.9}
+.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+.block{border:2.5px solid var(--fix);border-radius:24px;box-shadow:5px 5px 0 var(--ink)}
+.surf{border-color:var(--ink)}
+.bright{color:var(--fix)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 24px;border-radius:18px;border:2.5px solid var(--fix);
+  font:900 16px var(--wide);font-stretch:125%;text-decoration:none;cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:transform .08s,box-shadow .08s;color:var(--fix);background:var(--sun)}
+.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}
+.btn:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.btn.ink{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip{display:inline-block;padding:7px 12px;border-radius:99px;border:2px solid var(--ink);background:var(--card);font:900 12px var(--wide);font-stretch:125%;letter-spacing:.02em}
+.lede{font-size:clamp(17px,1.6vw,20px);font-weight:500;max-width:34em}
+.muted{opacity:.72}
+
+/* Nav */
+nav{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:2.5px solid var(--ink)}
+nav .in{display:flex;align-items:center;gap:18px;height:68px;padding-inline:max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:baseline;gap:4px;font:900 26px var(--wide);font-stretch:125%;text-decoration:none}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--tomato);display:inline-block;position:relative;top:-1px}
+.dot::after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--tomato);animation:ping 1.8s ease-out .9s infinite}
+@keyframes ping{to{transform:scale(2.4);opacity:0}}
+nav .links{display:flex;gap:22px;margin-left:auto;font:800 14px var(--wide);font-stretch:110%}
+nav .links a{text-decoration:none}
+nav .links a:hover{text-decoration:underline;text-underline-offset:4px}
+nav .btn{min-height:44px;padding:0 16px;font-size:14px;box-shadow:3px 3px 0 var(--ink)}
+@media(max-width:860px){nav .links{display:none}nav .btn{margin-left:auto}}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero .copy{display:grid;gap:22px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.soon{font:800 13px var(--wide);font-stretch:110%;opacity:.7}
+.badges{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+
+/* Phone */
+.phone{width:100%;aspect-ratio:9/18.6;border-radius:52px;background:var(--fix);padding:12px;box-shadow:10px 10px 0 var(--ink);border:2.5px solid var(--fix);position:relative}
+@media(max-width:900px){.stagewrap{width:min(100%,300px)!important}.phone{border-radius:44px}}
+.screen{position:relative;height:100%;border-radius:41px;overflow:hidden;background:var(--tomato);color:var(--fix);display:flex;flex-direction:column}
+.island{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:96px;height:28px;border-radius:20px;background:var(--fix);z-index:3}
+.bar{display:flex;gap:8px;align-items:center;padding:50px 16px 0}
+.x{width:36px;height:36px;border-radius:50%;border:2.5px solid var(--fix);background:var(--cream);display:grid;place-items:center;font:900 14px var(--wide);box-shadow:3px 3px 0 var(--fix);flex:none}
+.segs{display:flex;gap:5px;flex:1}
+.segs i{flex:1;height:11px;border-radius:9px;border:2px solid var(--fix);background:var(--cream)}
+.segs i.on{background:var(--fix)}.segs i.now{background:var(--sun)}
+.stage{flex:1;display:flex;flex-direction:column;padding:16px 18px 18px;gap:12px;position:relative}
+.stage .kind{font:800 12px var(--wide);font-stretch:125%;opacity:.75}
+.stage .ask{font:900 26px/1.05 var(--wide);font-stretch:125%}
+.pad{flex:1;border-radius:26px;border:2.5px solid var(--fix);background:var(--cream);display:grid;place-items:center;position:relative;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none;overflow:hidden}
+.pad .big{font-size:96px}
+.pad .hint{position:absolute;bottom:14px;font:900 13px var(--wide);font-stretch:125%;opacity:.7}
+.lock{min-height:52px;font-size:15px;box-shadow:4px 4px 0 var(--fix);background:var(--fix);color:var(--cream)}
+.lock:active{box-shadow:0 0 0 var(--fix)}
+.panel{position:absolute;left:12px;right:12px;bottom:12px;background:var(--cream);border:2.5px solid var(--fix);border-radius:24px;box-shadow:5px 5px 0 var(--fix);padding:16px;display:grid;gap:8px;transform:translateY(130%);transition:transform .45s cubic-bezier(.2,1.2,.3,1);z-index:4}
+.panel.up{transform:none}
+.panel .top{display:flex;align-items:baseline;gap:4px}
+.panel .top .num{font-size:64px}
+.panel .verdict{margin-left:auto;align-self:center;background:var(--sun);border-color:var(--fix);transform:rotate(-5deg)}
+.panel .head{font:900 16px var(--wide);font-stretch:110%}
+.panel .lock{margin-top:4px}
+.range{width:100%;accent-color:var(--fix);height:44px}
+.guess{font-size:76px;text-align:center}
+.final{background:var(--sun)}
+.final .num{font-size:108px}
+.share{font:600 14px/1.5 var(--text);white-space:pre-wrap;background:var(--cream);border:2px solid var(--fix);border-radius:16px;padding:10px 12px}
+.trynote{text-align:center;margin-top:16px;font:800 13px var(--wide);font-stretch:110%;opacity:.7}
+
+/* Sun band */
+.sunband{background:var(--sun);color:var(--fix);border-block:2.5px solid var(--ink)}
+.sunband .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.sunband h2{font-size:clamp(26px,3.4vw,40px)}
+.ring{width:46px;height:46px;border-radius:50%;border:2.5px solid var(--fix);display:grid;place-items:center;flex:none}
+.ring svg{width:24px;height:24px}
+
+/* Nine */
+.head2{display:grid;gap:14px;margin-bottom:clamp(28px,4vw,48px);max-width:760px}
+.nine{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.game{padding:22px;display:grid;gap:12px;align-content:start;color:var(--fix)}
+.game .row{display:flex;align-items:center;gap:12px}
+.game .ring{background:var(--cream)}
+.game h3{font-size:21px}
+.game .sense{font:800 12px var(--wide);font-stretch:125%;opacity:.7}
+.game p{font-size:15.5px;font-weight:500}
+.game .half{font:800 13px var(--wide);font-stretch:105%;background:var(--cream);border:2px solid var(--fix);border-radius:12px;padding:8px 10px;margin-top:auto}
+@media(max-width:900px){.nine{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.nine{grid-template-columns:minmax(0,1fr)}}
+
+/* Scoring */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);padding:clamp(18px,2.5vw,28px)}
+.ladder{display:grid;gap:10px}
+.rung{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;align-items:center;gap:12px}
+.rung b{font:900 14px var(--wide);font-stretch:115%}
+.rung .track{height:22px;border-radius:12px;border:2px solid var(--ink);background:color-mix(in srgb,var(--ink) 8%,transparent);overflow:hidden}
+.rung .fill{height:100%;border-right:2px solid var(--fix)}
+.rung span{font:800 13px var(--wide);text-align:right}
+.curve{width:100%;height:220px;display:block}
+.cap{font-size:14.5px;margin-top:10px}
+
+/* Day */
+.day{background:var(--card)}
+.daycard{background:var(--sun);color:var(--fix);padding:22px;display:grid;gap:14px}
+.dc-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 12px}
+.daycard .pct{display:flex;align-items:baseline;gap:8px}
+@media(max-width:520px){.daycard .pct .num{font-size:72px}.daycard .scores{gap:3px;font-size:10px}}
+.daycard .pct .num{font-size:92px}
+.daycard .scores{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;text-align:center;font:900 12px var(--wide)}
+.daycard .scores .ring{width:100%;height:auto;aspect-ratio:1;border-width:2px;margin-bottom:4px}
+.daycard .scores .ring svg{width:55%;height:55%}
+.board{display:grid;gap:8px}
+.brow{display:grid;grid-template-columns:2.4em minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 14px;border:2px solid var(--ink);border-radius:14px;background:var(--paper);font-weight:700}
+.brow .r{font:900 14px var(--wide)}
+.brow.me{background:var(--lime);color:var(--fix);border-color:var(--fix)}
+.small{font-size:13px;opacity:.65}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(28px,4vw,44px)}
+.step{padding:18px;background:var(--paper);display:grid;gap:8px}
+.step .wide{font-size:17px}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+/* Sprint */
+.sprint{background:var(--lime);color:var(--fix);border-block:2.5px solid var(--ink)}
+.levels{display:grid;gap:10px}
+.lv{display:grid;grid-template-columns:4.2em minmax(0,1fr) 4.4em;gap:12px;align-items:center}
+.lv b{font:900 15px var(--wide);font-stretch:125%}
+.lv .track{height:40px;border:2.5px solid var(--fix);border-radius:14px;background:var(--cream);overflow:hidden}
+.lv .fill{height:100%;background:var(--fix);display:flex;align-items:center;padding-left:12px;color:var(--cream);font:800 13px var(--wide);white-space:nowrap}
+.lv .m{font-size:34px;text-align:right}
+.big2{font-size:clamp(84px,12vw,150px)}
+
+/* Friends */
+.friends{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.friend{padding:24px;display:grid;gap:12px;align-content:start;color:var(--fix)}
+.friend .art{height:150px;border:2.5px solid var(--fix);border-radius:18px;background:var(--cream);display:grid;place-items:center;overflow:hidden}
+.friend .art svg{width:100%;height:100%}
+.code{font:900 22px var(--wide);font-stretch:90%;letter-spacing:.06em}
+@media(max-width:900px){.friends{grid-template-columns:minmax(0,1fr)}}
+
+/* Lens */
+.lens{background:var(--violet);color:var(--fix);border-block:2.5px solid var(--ink)}
+.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.type{background:var(--cream);padding:16px;display:grid;gap:6px;border-radius:18px;box-shadow:4px 4px 0 var(--fix)}
+.type b{font:900 15px var(--wide);font-stretch:125%}
+.type p{font-size:14.5px;font-weight:500}
+@media(max-width:760px){.types{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.types{grid-template-columns:minmax(0,1fr)}}
+
+/* Pro */
+.pro{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.price{background:var(--sun);color:var(--fix);padding:clamp(22px,3vw,34px);display:grid;gap:12px}
+.price .num{font-size:clamp(90px,11vw,130px)}
+.perks{display:grid;gap:14px}
+.perk{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:center}
+.perk .ring{width:48px;height:48px;color:var(--fix)}
+.perk b{font:900 15px var(--wide);font-stretch:125%;display:block}
+@media(max-width:860px){.pro{grid-template-columns:minmax(0,1fr)}}
+
+/* Trust + FAQ */
+.trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.trust .card{display:grid;gap:8px}
+@media(max-width:860px){.trust{grid-template-columns:minmax(0,1fr)}}
+details{border:2.5px solid var(--ink);border-radius:18px;background:var(--card);padding:0 20px;margin-bottom:12px}
+summary{cursor:pointer;font:900 17px var(--wide);font-stretch:112%;padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{padding-bottom:18px;max-width:60em}
+
+/* End */
+.end{background:var(--tomato);color:var(--fix);border-top:2.5px solid var(--ink);text-align:center}
+.end h2{font-size:clamp(40px,7vw,88px)}
+.end .ctas{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:28px}
+.end .btn{background:var(--cream)}
+footer{background:var(--fix);color:#F3EEE3;padding:32px max(5vw,16px)}
+footer .in{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;font-size:14.5px}
+footer a{color:#F3EEE3}
+
+/* Motion: everything below is decoration, and switches off under reduced motion */
+#prog{position:fixed;top:0;left:0;right:0;height:5px;background:var(--tomato);transform-origin:left;transform:scaleX(0);z-index:40}
+.w{display:inline-block;white-space:nowrap}
+.js h1 .ch{display:inline-block;animation:drop .9s cubic-bezier(.2,1.6,.4,1) both;animation-delay:calc(var(--i)*32ms + .15s)}
+.js h1 .ch.done{animation:none}
+.js h1 .ch.hop{animation:hop .55s cubic-bezier(.3,1.8,.5,1)}
+@keyframes drop{from{transform:translateY(-1.3em) rotate(var(--rot));opacity:0}to{transform:none;opacity:1}}
+@keyframes hop{40%{transform:translateY(-.34em) rotate(var(--rot)) scale(1.1)}}
+.hb .ring{animation:popS .6s cubic-bezier(.2,1.8,.4,1) both,bob 2.8s ease-in-out infinite;animation-delay:calc(var(--i)*60ms + .45s),calc(var(--i)*-.31s);transition:transform .6s cubic-bezier(.3,1.6,.5,1);cursor:pointer}
+.hb .ring:hover{transform:rotate(360deg) scale(1.18)}
+@keyframes popS{from{scale:0;rotate:-120deg}to{scale:1;rotate:0deg}}
+@keyframes bob{50%{translate:0 -7px}}
+.stagewrap{position:relative;width:min(100%,360px);margin-inline:auto;animation:rise 1s cubic-bezier(.2,1.3,.4,1) both .35s}
+@keyframes rise{from{transform:translateY(140px) rotate(9deg);opacity:0}}
+.phone{z-index:1;transition:transform .25s ease-out;transform:perspective(1200px) rotateY(calc(var(--mx,0)*9deg)) rotateX(calc(var(--my,0)*-7deg))}
+.phone:hover{--mx:0;--my:0}
+.rings{position:absolute;left:50%;top:50%;width:170%;aspect-ratio:1;translate:-50% -50%;z-index:0;pointer-events:none;color:var(--ink)}
+.rings .r1{transform-origin:200px 200px;animation:spin 60s linear infinite}
+.rings .r2{transform-origin:200px 200px;animation:spin 38s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.backphone{position:absolute;z-index:0;width:66%;right:-30%;top:7%;padding:7px;border-radius:34px;background:#151413;border:2.5px solid #151413;box-shadow:8px 8px 0 var(--ink);rotate:13deg;translate:calc(var(--mx,0)*16px) calc(var(--my,0)*12px);transition:translate .3s ease-out;animation:peek 1.1s cubic-bezier(.2,1.4,.4,1) both 1.1s}
+.backphone video{display:block;width:100%;aspect-ratio:540/1192;border-radius:27px;object-fit:cover;background:var(--sun)}
+@keyframes peek{from{transform:translateX(-45%) rotate(-13deg);opacity:0}}
+.stk{position:absolute;z-index:2;padding:9px 14px;border:2.5px solid #151413;border-radius:14px;font:900 15px var(--wide);font-stretch:118%;color:#151413;box-shadow:4px 4px 0 #151413;white-space:nowrap;pointer-events:none;
+  translate:calc(var(--mx,0)*var(--p)*1px) calc(var(--my,0)*var(--p)*1px);transition:translate .3s ease-out;animation:pop2 .6s cubic-bezier(.2,1.8,.4,1) both var(--in),float 3.4s ease-in-out infinite var(--dl)}
+@keyframes pop2{from{scale:0}}
+@keyframes float{0%,100%{transform:rotate(var(--sr))}50%{transform:translateY(-11px) rotate(calc(var(--sr) * -1))}}
+@media(max-width:900px){.backphone{display:none}.stk{font-size:12px;padding:7px 10px}.stk[style*="left"]{left:-7%!important}.stk[style*="right"]{right:-6%!important}.rings{width:130%}}
+
+.marq{position:relative;height:clamp(180px,21vw,240px);overflow:hidden;background:var(--paper)}
+.strip{position:absolute;left:-10%;width:120%;border-block:2.5px solid #151413;color:#151413;overflow:hidden;padding:14px 0}
+.s1{background:var(--sun);top:14%;rotate:-3deg;z-index:1}
+.s2{background:var(--tomato);top:52%;rotate:2.5deg}
+.mtrack{display:flex;width:max-content;animation:slide 30s linear infinite}
+.mtrack.rev{animation-direction:reverse;animation-duration:36s}
+.mq{display:flex;flex:none;align-items:center;gap:24px;padding-right:24px;font:900 clamp(26px,3.4vw,44px)/1 var(--wide);font-stretch:125%;white-space:nowrap}
+.mq .ring{background:var(--cream)}
+.mq i{width:.42em;height:.42em;border-radius:50%;background:#151413;flex:none}
+@keyframes slide{to{transform:translateX(-50%)}}
+.marq:hover .mtrack{animation-play-state:paused}
+
+.reel{background:var(--ink);color:var(--paper)}
+.reel .lede{opacity:.85}
+.films{display:flex;justify-content:center;gap:clamp(14px,2.2vw,30px);padding:34px 6px 14px}
+.film{flex:0 1 230px;display:grid;gap:18px;justify-items:center;rotate:var(--r);translate:0 var(--y);transition:rotate .5s cubic-bezier(.2,1.5,.4,1),translate .5s cubic-bezier(.2,1.5,.4,1),scale .5s cubic-bezier(.2,1.5,.4,1)}
+.film:hover,.film:focus-within{rotate:0deg;translate:0 -18px;scale:1.07;z-index:2}
+.js .films .film{opacity:0}
+.js .films.play .film{animation:deal .9s cubic-bezier(.2,1.3,.4,1) both var(--d)}
+@keyframes deal{from{transform:translateY(240px) rotate(28deg);opacity:0}to{opacity:1}}
+.vphone{width:100%;padding:7px;border-radius:34px;background:#151413;border:3px solid #FFFBF3;box-shadow:9px 9px 0 var(--c)}
+.vphone video{display:block;width:100%;aspect-ratio:540/1192;border-radius:26px;object-fit:cover;background:var(--c)}
+.film .chip{background:var(--c);color:#151413;border-color:#FFFBF3;white-space:nowrap}
+.fnav{display:none;gap:12px;justify-content:center;margin-top:18px}
+.fnav button{width:48px;height:48px;border-radius:50%;border:2.5px solid var(--paper);background:transparent;color:var(--paper);font:900 18px var(--wide);cursor:pointer}
+.reel .small{opacity:.7;margin-top:18px;text-align:center}
+@media(max-width:900px){.films{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:40px 22vw 56px;scrollbar-width:none}.film{flex:0 0 56vw;scroll-snap-align:center;rotate:calc(var(--r)/2);translate:0 calc(var(--y)/3)}.fnav{display:flex;margin-top:0}}
+
+.js .rv{opacity:0;transform:translateY(70px) rotate(var(--r,0deg)) scale(.93);transition:opacity .5s var(--d,0s),transform .9s cubic-bezier(.2,1.5,.35,1) var(--d,0s)}
+.js .rv.shown{opacity:1;transform:none}
+.js .game.rv.shown.done{transform:perspective(700px) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg)) translateY(var(--ly,0px));transition:transform .12s ease-out}
+.js .game.done:hover{--ly:-6px}
+.game.shown .ring{animation:var(--ka) 1s cubic-bezier(.3,1.5,.5,1) both calc(var(--d,0s) + .5s)}
+.game:hover .ring{animation:var(--ka) .9s cubic-bezier(.3,1.5,.5,1) infinite}
+@keyframes k-time{to{transform:rotate(360deg)}}
+@keyframes k-color{50%{filter:hue-rotate(200deg);transform:scale(1.15)}}
+@keyframes k-angle{25%{transform:rotate(-30deg)}75%{transform:rotate(20deg)}}
+@keyframes k-tilt{20%{transform:rotate(-25deg)}60%{transform:rotate(18deg)}}
+@keyframes k-half{30%{transform:scale(1.25) rotate(-15deg)}60%{transform:scale(.9) rotate(10deg)}}
+@keyframes k-count{20%,60%{transform:scale(1.3)}40%,80%{transform:scale(.9)}}
+@keyframes k-balance{25%{transform:rotate(14deg)}50%{transform:rotate(-10deg)}75%{transform:rotate(5deg)}}
+@keyframes k-length{40%{transform:scaleX(1.5)}70%{transform:scaleX(.8)}}
+@keyframes k-rhythm{15%,45%,75%{transform:scale(1.25)}30%,60%,90%{transform:scale(1)}}
+
+.js h2 .wm{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+.js h2 .wd{display:inline-block;transform:translateY(110%) rotate(8deg);transition:transform .8s cubic-bezier(.2,1.3,.4,1) var(--d)}
+.js h2.play .wd{transform:none}
+.js .curve .ln{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s cubic-bezier(.3,.1,.3,1) .2s}
+.js .curve .area{clip-path:inset(0 100% 0 0);transition:clip-path 1.6s cubic-bezier(.3,.1,.3,1) .2s}
+.js .play .curve .ln{stroke-dashoffset:0}
+.js .play .curve .area{clip-path:inset(0 0 0 0)}
+.js .ladder .fill{transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.2,1.3,.4,1) var(--d,0s)}
+.js .ladder.play .fill{transform:none}
+.js .daycard .scores>div{scale:0;transition:scale .5s cubic-bezier(.2,1.8,.4,1) var(--d)}
+.js .daycard.play .scores>div{scale:1}
+.js .board .brow{opacity:0;translate:70px 0;transition:opacity .4s var(--d),translate .7s cubic-bezier(.2,1.5,.4,1) var(--d)}
+.js .board.play .brow{opacity:1;translate:0 0}
+.board.play .brow.me{animation:bump .6s cubic-bezier(.3,1.8,.5,1) 2.2s}
+@keyframes bump{40%{transform:scale(1.07) rotate(-1.5deg)}}
+.js .levels .fill{width:0!important;transition:width 1s cubic-bezier(.2,1.2,.4,1) var(--d)}
+.js .levels.play .fill{width:var(--w)!important}
+.bumpit{animation:bump2 .35s cubic-bezier(.3,1.8,.5,1)}
+@keyframes bump2{40%{transform:scale(1.18) rotate(-4deg)}}
+#mult{display:inline-block;cursor:pointer}
+.friend .spin{animation:dashr 2.4s linear infinite}
+@keyframes dashr{to{stroke-dashoffset:-214}}
+.friend .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.16)}}
+.friend .tw{transform-box:fill-box;transform-origin:center;animation:wig 2.6s ease-in-out infinite}
+.friend .tw.b{animation-delay:-1.3s}
+@keyframes wig{50%{transform:rotate(5deg) translateY(-5px)}}
+.friend:hover .tw{animation:flip .7s cubic-bezier(.3,1.4,.5,1)}
+@keyframes flip{50%{transform:scaleX(0)}}
+.friend .bolt{transform-box:fill-box;transform-origin:center;animation:zap 1.8s steps(1) infinite}
+@keyframes zap{0%,70%{opacity:1}75%{opacity:.2}80%{opacity:1}85%{opacity:.3}}
+.js .types .type{opacity:0;transform:perspective(700px) rotateY(-80deg);transition:opacity .4s var(--d),transform .8s cubic-bezier(.2,1.4,.4,1) var(--d)}
+.js .types.play .type{opacity:1;transform:none}
+.js .price .num{opacity:0}
+.js .price.play .num{animation:slam .6s cubic-bezier(.2,1.3,.4,1) .25s both}
+.js .price.play{animation:shake .45s .75s}
+@keyframes slam{from{opacity:0;transform:scale(2.8) rotate(-18deg)}to{opacity:1;transform:none}}
+@keyframes shake{25%{transform:translate(-7px,3px) rotate(-1.2deg)}50%{transform:translate(6px,-3px) rotate(1deg)}75%{transform:translate(-3px,1px)}}
+.js .end h2 .ch{display:inline-block;animation:wave 2.4s ease-in-out infinite;animation-delay:calc(var(--i)*80ms)}
+@keyframes wave{0%,60%,100%{transform:none}30%{transform:translateY(-.2em) rotate(-5deg)}}
+nav .btn{animation:nudge 7s ease-in-out infinite 3s}
+@keyframes nudge{0%,88%,100%{transform:none}91%{transform:rotate(-6deg) scale(1.07)}94%{transform:rotate(5deg) scale(1.07)}97%{transform:rotate(-3deg)}}
+#cur{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:2.5px solid var(--ink);border-radius:50%;pointer-events:none;z-index:50;transition:width .2s,height .2s,margin .2s,background-color .2s,opacity .2s;opacity:0}
+#cur::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--tomato)}
+#cur.big{width:58px;height:58px;margin:-29px 0 0 -29px;background-color:color-mix(in srgb,var(--tomato) 20%,transparent)}
+#cur.on{opacity:1}
+.ping{position:fixed;width:20px;height:20px;margin:-10px;border:3px solid var(--tomato);border-radius:50%;pointer-events:none;z-index:49;animation:pingx .6s ease-out forwards}
+@keyframes pingx{to{transform:scale(4);opacity:0}}
+.word{position:fixed;pointer-events:none;z-index:49;font:900 15px var(--wide);font-stretch:125%;padding:6px 11px;border:2px solid #151413;border-radius:99px;color:#151413;box-shadow:3px 3px 0 #151413;translate:-50% -50%;animation:up 1.1s cubic-bezier(.2,1,.3,1) forwards}
+@keyframes up{from{transform:scale(.4)}20%{transform:scale(1.1) rotate(-6deg)}to{transform:translateY(-70px) rotate(6deg);opacity:0}}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:45}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv,.js .films .film,.js .types .type,.js .board .brow,.js .price .num{opacity:1!important}#cur{display:none}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<div id="prog" aria-hidden="true"></div>
+
+<nav>
+  <div class="in">
+    <a class="logo" href="#top" aria-label="Exactly home">EXACTLY<span class="dot"></span></a>
+    <div class="links">
+      <a href="#games">The nine</a>
+      <a href="#scoring">Scoring</a>
+      <a href="#sprint">Sprint</a>
+      <a href="#friends">Friends</a>
+      <a href="#pro">Pro</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a class="btn" href="#get">Get Exactly</a>
+  </div>
+</nav>
+
+<header class="band" id="top">
+  <div class="in hero">
+    <div class="copy">
+      <div class="badges hb" id="heroBadges"></div>
+      <h1>How exact are your senses?</h1>
+      <p class="lede">Nine tiny games a day test the senses you use without thinking: your inner clock, your eye for colour, angles and length, your feel for balance, tilt and rhythm. Three minutes. The same set for everyone. Scored on how close you get.</p>
+      <div class="ctas">
+        <a class="btn" href="#play">Try three rounds</a>
+        <a class="btn ink" href="#get">Get the app</a>
+      </div>
+      <p class="soon">For iPhone and Android. Free to play, no sign-up.</p>
+    </div>
+
+    <div id="play">
+      <div class="stagewrap">
+      <svg class="rings" viewBox="0 0 400 400" aria-hidden="true"><g fill="none" stroke="currentColor"><circle cx="200" cy="200" r="196" stroke-width="2" opacity=".12"/><g class="r1"><circle cx="200" cy="200" r="168" stroke-width="3" stroke-dasharray="4 14" opacity=".35" stroke-linecap="round"/></g><circle cx="200" cy="200" r="136" stroke-width="2" opacity=".12"/><g class="r2"><circle cx="200" cy="200" r="104" stroke-width="3" stroke-dasharray="30 18" opacity=".18"/></g></g></svg>
+      <div class="backphone" aria-hidden="true"><video muted loop playsinline preload="none" poster="media/home.jpg" data-src="media/home.mp4"></video></div>
+      <div class="phone" aria-label="A playable taste of Exactly">
+        <div class="screen" id="screen">
+          <div class="island"></div>
+          <div class="bar"><span class="x" aria-hidden="true">✕</span><div class="segs" id="segs"><i></i><i></i><i></i></div><span class="chip" style="border-color:#151413;background:#FFFBF3;color:#151413">TRY</span></div>
+          <div class="stage" id="stage"></div>
+          <div class="panel" id="panel" aria-live="polite"></div>
+        </div>
+      </div>
+      <span class="stk" aria-hidden="true" style="--sr:-8deg;--p:-22;--dl:-.4s;--in:1.3s;background:var(--sun);top:36%;left:-21%">+0.07 s</span>
+      <span class="stk" aria-hidden="true" style="--sr:7deg;--p:26;--dl:-1.6s;--in:1.45s;background:#151413;color:#FFFBF3;top:3%;right:-12%">EXACTLY.</span>
+      <span class="stk" aria-hidden="true" style="--sr:6deg;--p:-30;--dl:-2.3s;--in:1.6s;background:var(--mint);bottom:24%;left:-19%">96/100</span>
+      <span class="stk" aria-hidden="true" style="--sr:-6deg;--p:20;--dl:-.9s;--in:1.75s;background:var(--pink);bottom:9%;right:-9%">DEAD ON</span>
+      </div>
+      <p class="trynote">A real round, scored the way the app scores it.</p>
+    </div>
+  </div>
+</header>
+
+<section class="marq" aria-label="Every game. Three minutes. Same for everyone.">
+  <div class="strip s1"><div class="mtrack" id="mq1"></div></div>
+  <div class="strip s2"><div class="mtrack rev" id="mq2"></div></div>
+</section>
+
+<section class="band" id="games">
+  <div class="in">
+    <div class="head2">
+      <h2>Nine senses you have never tested</h2>
+      <p class="lede">No numbers on screen, no rulers, no metronome. Just you, and a guess you'd swear was right.</p>
+    </div>
+    <div class="nine" id="nine"></div>
+  </div>
+</section>
+
+<section class="band reel" id="watch">
+  <div class="in">
+    <div class="head2">
+      <h2>Straight from the app</h2>
+      <p class="lede">Real screens, recorded on an iPhone: a daily set, a sprint, Twins, a party round and the results. The board in these clips uses sample players.</p>
+    </div>
+    <div class="films anim" id="films"></div>
+    <div class="fnav"><button type="button" id="fprev" aria-label="Previous clip">←</button><button type="button" id="fnext" aria-label="Next clip">→</button></div>
+  </div>
+</section>
+
+<section class="band" id="scoring" style="padding-top:0">
+  <div class="in two">
+    <div class="head2" style="margin:0">
+      <h2>Scored on how close, not right or wrong</h2>
+      <p class="lede">Every game scores 0 to 100. Spot on is 100; the score falls away smoothly the further off you are, and never quite hits zero. Your day is the average of all nine: "You're 87% exact".</p>
+      <div class="card block surf anim" style="margin-top:8px">
+        <svg class="curve" id="curve" role="img" aria-label="Score falls from 100 when exact to 50 at the game's half-score error"></svg>
+        <p class="cap muted">The same curve for every game, stretched to suit it: in Time, 0.35 s off scores 50; in Angle, 5°.</p>
+      </div>
+    </div>
+    <div class="card block surf">
+      <h3 style="margin-bottom:16px">Every round gets a verdict</h3>
+      <div class="ladder anim" id="verdicts"></div>
+      <h3 style="margin:28px 0 16px">Every day gets a name</h3>
+      <div class="ladder anim" id="tiers"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band day" id="daily" style="border-block:2.5px solid var(--ink)">
+  <div class="in">
+    <div class="two">
+      <div class="head2" style="margin:0">
+        <h2>One set a day, new at midnight</h2>
+        <p class="lede">Everyone gets the same nine on the same day, in the same order, drawn from the date. One go each, so a score means the same thing for everybody. Finish it and your streak grows by one.</p>
+        <p class="lede">Today's top ten is open to all, signed in or not, so you know the number to beat before you start.</p>
+      </div>
+      <div style="display:grid;gap:20px">
+        <div class="daycard block anim" id="daycard">
+          <div class="dc-top"><span class="chip" style="color:#151413;border-color:#151413;background:#FFFBF3;white-space:nowrap">DAILY #3 · DONE</span><span class="wide" id="nextset" style="font-size:13px;white-space:nowrap">NEXT SET IN 06:12:40</span></div>
+          <div class="pct"><span class="num" id="daypct">84%</span><span><span class="wide" style="font-size:22px;display:block">EXACT</span><span class="wide" style="font-size:13px;opacity:.7">SHARP</span></span></div>
+          <div class="scores" id="dayScores"></div>
+        </div>
+        <div class="card block surf">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px"><h3>Today's board</h3><span class="small">Sample board</span></div>
+          <div class="board anim" id="board"></div>
+        </div>
+      </div>
+    </div>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<section class="band sprint" id="sprint">
+  <div class="in two">
+    <div class="head2" style="margin:0">
+      <h2>Sprint: two minutes, how far?</h2>
+      <p class="lede">As many rounds as you can, back to back. Pick Mix, every sense shuffled, or any one game on its own; each keeps its own best. Every three rounds the questions get harder and each point counts for more.</p>
+      <p class="lede">The clock pauses between rounds, and you're racing your own best run, drawn on home as the shape to beat.</p>
+    </div>
+    <div style="display:grid;gap:18px">
+      <div class="anim" id="multwrap"><span class="num big2" id="mult">×2</span><p class="wide" style="font-size:16px">points at level 5</p></div>
+      <div class="levels anim" id="levels"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="friends">
+  <div class="in">
+    <div class="head2">
+      <h2>For the group chat, and the room</h2>
+      <p class="lede">The daily is the same for everyone, so screenshots start arguments. For the rest of the time there are three ways to play together.</p>
+    </div>
+    <div class="friends">
+      <article class="friend block" style="background:var(--pink)">
+        <div class="art"><svg viewBox="0 0 300 150" aria-hidden="true">
+          <circle cx="80" cy="62" r="34" fill="none" stroke="#151413" stroke-width="5" stroke-linecap="round" stroke-dasharray="214" stroke-dashoffset="40" class="spin"/>
+          <circle class="pulse" cx="80" cy="62" r="24" fill="#FF5B37" stroke="#151413" stroke-width="4"/>
+          <circle cx="215" cy="52" r="24" fill="#151413" stroke="#151413" stroke-width="4"/>
+          <circle class="pulse" style="animation-delay:-.8s" cx="150" cy="104" r="27" fill="#FFC83D" stroke="#151413" stroke-width="4"/>
+          <path d="M112 72v-10h10M188 72v-10h-10M112 136v10h10M188 136v10h-10" fill="none" stroke="#151413" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="190" y="84" width="50" height="22" rx="11" fill="#FFFBF3" stroke="#151413" stroke-width="2.5"/><text x="215" y="100" text-anchor="middle" font-family="Archivo" font-stretch="62%" font-weight="900" font-size="15" fill="#151413">5.4</text>
+        </svg></div>
+        <h3>Party</h3>
+        <p>Everyone puts a finger on one phone. After the count, let go when you think the time is up; there's no clock to watch. Closest goes first, then pass the phone round for five rounds. Two to four players free.</p>
+      </article>
+      <article class="friend block anim" id="darecard" style="background:var(--sky)">
+        <div class="art"><svg viewBox="0 0 300 150" aria-hidden="true">
+          <rect x="18" y="45" width="264" height="60" rx="16" fill="#FFFBF3" stroke="#151413" stroke-width="3"/>
+          <text x="150" y="83" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="21" textLength="226" lengthAdjust="spacingAndGlyphs" fill="#151413" id="darecode">7K2P-9XQD-4M1T</text>
+          <path class="bolt" d="M138 18l-10 20h12l-8 18 22-26h-13l9-12z" fill="#151413"/>
+        </svg></div>
+        <h3>Dare</h3>
+        <p>Play five rounds and get a twelve-character code that carries the rounds and your scores. Send it anywhere; your friend plays the exact same five and sees who won. No server, no account.</p>
+      </article>
+      <article class="friend block" style="background:var(--violet)">
+        <div class="art"><svg viewBox="0 0 300 150" aria-hidden="true">
+          <g transform="rotate(-8 95 75)"><g class="tw"><rect x="60" y="28" width="70" height="92" rx="12" fill="#FFC83D" stroke="#151413" stroke-width="3"/><path d="M78 100l34-48" stroke="#151413" stroke-width="5" stroke-linecap="round"/><path d="M78 100h40" stroke="#151413" stroke-width="5" stroke-linecap="round"/><text x="70" y="50" text-anchor="start" font-family="Archivo" font-weight="900" font-size="14" fill="#151413">37°</text></g></g>
+          <g transform="rotate(7 205 75)"><g class="tw b"><rect x="170" y="28" width="70" height="92" rx="12" fill="#FFC83D" stroke="#151413" stroke-width="3"/><path d="M188 100l28-55" stroke="#151413" stroke-width="5" stroke-linecap="round"/><path d="M188 100h40" stroke="#151413" stroke-width="5" stroke-linecap="round"/><text x="179" y="50" text-anchor="start" font-family="Archivo" font-weight="900" font-size="14" fill="#151413">49°</text></g></g>
+        </svg></div>
+        <h3>Twins</h3>
+        <p>A memory game with a catch: some cards are only nearly the same, 37° and 49°, six dots and seven. Find the true pairs. Solo for the fewest moves, against Pip, or with a friend on one phone.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band lens" id="lens">
+  <div class="in two">
+    <div class="head2" style="margin:0">
+      <h2>Your Lens: how your senses bend the world</h2>
+      <p class="lede">Every round you play remembers which way you missed. Over a few days your Lens reads the lean: do you hold the clock too long, see colours brighter than they were, draw lines too short? Then it names you.</p>
+    </div>
+    <div class="types anim" id="types"></div>
+  </div>
+</section>
+
+<section class="band" id="pro">
+  <div class="in pro">
+    <div class="price block anim">
+      <span class="chip" style="color:#151413;border-color:#151413;background:#FFFBF3;justify-self:start">ONE-TIME · NO SUBSCRIPTION</span>
+      <span class="num">₹149</span>
+      <p class="wide" style="font-size:22px">Exactly Pro</p>
+      <p style="font-weight:600">One payment, yours for good. Price shown for India; your store shows yours.</p>
+    </div>
+    <div>
+      <div class="head2"><h2>Free to play, every day</h2><p class="lede">The daily set, streaks, the board, Party, Dare, Twins and your Lens are free. Pro is for when you want more.</p></div>
+      <div class="perks" id="perks"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="in">
+    <div class="head2"><h2>Play first. Sign in only if you want to.</h2></div>
+    <div class="trust">
+      <div class="card block surf"><h3>No sign-up</h3><p>Open the app and play. The first time you join the board you pick a name, and that's all.</p></div>
+      <div class="card block surf"><h3>Progress kept safe</h3><p>Your progress is backed up quietly. Sign in with Apple or Google if you want it back after a reinstall, or on another phone, iPhone or Android.</p></div>
+      <div class="card block surf"><h3>No ads</h3><p>Exactly has no ads. Delete your account and its data from Settings, any time.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq" style="padding-top:0">
+  <div class="in" style="max-width:900px">
+    <div class="head2"><h2>Questions</h2></div>
+    <div id="faqs"></div>
+  </div>
+</section>
+
+<section class="band end anim" id="get">
+  <div class="in">
+    <h2 id="endh">Be exactly right.</h2>
+    <p class="lede" style="margin:18px auto 0">Coming to iPhone and Android. Nine games, three minutes, one score you'll want to beat tomorrow.</p>
+    <div class="ctas">
+      <span class="btn" aria-disabled="true">iPhone · soon</span>
+      <span class="btn" aria-disabled="true">Android · soon</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="in">
+    <span class="logo" style="font-size:20px">EXACTLY<span class="dot"></span></span>
+    <span>Help and ideas: <a href="mailto:playapticks@gmail.com">playapticks@gmail.com</a></span>
+    <span><a href="privacy.html">Privacy</a> · <a href="support.html">Help</a> · © 2026 Apticks</span>
+  </div>
+</footer>
+
+<script>
+{
+const C={time:'#FF5B37',color:'#9C7CFF',angle:'#FFC83D',tilt:'#2EC892',half:'#4C86FF',count:'#B9E14B',balance:'#FF9B30',length:'#5BD0F2',rhythm:'#E07CF0'};
+const ink='#151413';
+const icon={
+ time:'<circle cx="12" cy="13.5" r="8" fill="none" stroke="#151413" stroke-width="2.6"/><path d="M12 13.5V9M9.5 2.5h5" stroke="#151413" stroke-width="2.6" stroke-linecap="round"/>',
+ color:'<path d="M14.5 3.5l6 6-2 2-1.5-1.5-8 8H5v-4l8-8L11.5 4.5z" fill="#151413"/>',
+ angle:'<path d="M4 20h17M4 20L15 5" stroke="#151413" stroke-width="2.8" stroke-linecap="round"/><path d="M10 20a6 6 0 0 0-1.6-4.2" fill="none" stroke="#151413" stroke-width="2.2"/>',
+ tilt:'<rect x="7" y="3" width="10" height="18" rx="2.5" fill="none" stroke="#151413" stroke-width="2.6" transform="rotate(18 12 12)"/>',
+ half:'<circle cx="6" cy="17" r="3" fill="none" stroke="#151413" stroke-width="2.4"/><circle cx="6" cy="7" r="3" fill="none" stroke="#151413" stroke-width="2.4"/><path d="M8.5 15.5L20 5M8.5 8.5L20 19" stroke="#151413" stroke-width="2.4" stroke-linecap="round"/>',
+ count:'<g fill="#151413"><circle cx="5" cy="5" r="2.3"/><circle cx="12" cy="5" r="2.3"/><circle cx="19" cy="5" r="2.3"/><circle cx="5" cy="12" r="2.3"/><circle cx="12" cy="12" r="2.3"/><circle cx="19" cy="12" r="2.3"/><circle cx="5" cy="19" r="2.3"/><circle cx="12" cy="19" r="2.3"/><circle cx="19" cy="19" r="2.3"/></g>',
+ balance:'<path d="M12 3v15M5 21h14M4 9h16" stroke="#151413" stroke-width="2.4" stroke-linecap="round"/><path d="M4 9l-2.5 6h5zM20 9l-2.5 6h5z" fill="#151413"/>',
+ length:'<rect x="2" y="8" width="20" height="8" rx="1.5" fill="none" stroke="#151413" stroke-width="2.4"/><path d="M6 8v3.5M10 8v2.5M14 8v3.5M18 8v2.5" stroke="#151413" stroke-width="2"/>',
+ rhythm:'<path d="M9 3h6l4.5 18h-15z" fill="#151413"/><path d="M12 16l4-10" stroke="#FFFBF3" stroke-width="1.8" stroke-linecap="round"/>'
+};
+const games=[
+ ['time','Time','Inner clock','Tap to start the clock. It vanishes after one second. Tap again the moment you think it hits the target.','0.35 s off scores 50'],
+ ['color','Colour','Colour memory','A colour fills the screen for three seconds. Then rebuild it from memory.','A clearly different shade scores 50'],
+ ['angle','Angle','Angle eye','Drag the arm until the gap between the two lines is exactly the angle. No numbers to help you.','5° off scores 50'],
+ ['tilt','Tilt','Body sense','Hold your phone upright and turn it like a steering wheel. Tap the screen the moment you\u2019re exactly there.','6° off scores 50'],
+ ['half','Half','Fair cut','One straight swipe. Cut the shape into two pieces of exactly the same size. No redos.','A 46 / 54 cut scores 50'],
+ ['count','Count','Number sense','Dots flash for less than a second. Don\u2019t try to count them. Just guess how many.','15% off scores 50'],
+ ['balance','Balance','Balance point','Tap the one spot where this shape would balance perfectly on a pin.','A tenth of its size off scores 50'],
+ ['length','Length','Length eye','Remember the bar. It vanishes when you start drawing. Draw a line exactly as long.','6% off scores 50'],
+ ['rhythm','Rhythm','Inner beat','Feel four beats. Then keep the same beat going on your own for eight taps.','8% off the beat scores 50']
+];
+const ring=(k,size)=>`<span class="ring" style="background:${C[k]}${size?`;width:${size}px;height:${size}px`:''}"><svg viewBox="0 0 24 24" aria-hidden="true">${icon[k]}</svg></span>`;
+document.getElementById('heroBadges').innerHTML=games.map((g,i)=>ring(g[0],40).replace('class="ring" style="','class="ring" style="--i:'+i+';')).join('');
+const half1=['EVERY GAME','THREE MINUTES','SAME FOR EVERYONE'].map((t,i)=>`<span>${t}</span>${games.slice(i*3,i*3+3).map(g=>ring(g[0],44)).join('')}`).join('');
+document.getElementById('mq1').innerHTML=`<div class="mq">${half1}</div><div class="mq" aria-hidden="true">${half1}</div>`;
+const half2=['EXACTLY.','DEAD ON','CLOSE','NOT BAD','MEH','WAY OFF'].map(t=>`<span>${t}</span><i></i>`).join('');
+document.getElementById('mq2').innerHTML=`<div class="mq">${half2}</div><div class="mq" aria-hidden="true">${half2}</div>`;
+document.getElementById('nine').innerHTML=games.map(g=>`<article class="game block" style="background:${C[g[0]]};--ka:k-${g[0]}"><div class="row">${ring(g[0])}<div><h3>${g[1]}</h3><div class="sense">${g[2]}</div></div></div><p>${g[3]}</p><div class="half">${g[4]}</div></article>`).join('');
+
+const verdicts=[['EXACTLY.',97,'#151413'],['DEAD ON',88,'#2EC892'],['CLOSE',70,'#B9E14B'],['NOT BAD',50,'#FFC83D'],['MEH',25,'#FF9B30'],['WAY OFF',0,'#FF5B37']];
+document.getElementById('verdicts').innerHTML=verdicts.map((v,i)=>`<div class="rung"><b>${v[0]}</b><div class="track"><div class="fill" style="--d:${i*90}ms;width:${Math.max(4,100-v[1])}%;background:${v[2]};margin-left:${v[1]}%"></div></div><span>${v[1]}+</span></div>`).join('');
+const tiers=[['INHUMAN',92,'Are you secretly a machine?'],['LASER',85,'Scary precise. Screenshot this.'],['SHARP',75,'Sharp senses. Hard to beat.'],['SOLID',62,'Your senses mostly know what they\u2019re doing.'],['WOBBLY',48,'Close-ish. Very close-ish.'],['CHAOTIC',0,'Exactly? More like roughly.']];
+document.getElementById('tiers').innerHTML=tiers.map((t,i)=>`<div class="rung" title="${t[2]}"><b>${t[0]}</b><div class="track"><div class="fill" style="--d:${i*90}ms;width:${Math.max(4,100-t[1])}%;margin-left:${t[1]}%;background:${['#9C7CFF','#4C86FF','#5BD0F2','#2EC892','#FFC83D','#FF94C9'][i]}"></div></div><span>${t[1]}%+</span></div>`).join('');
+
+const dayKinds=['angle','count','time','balance','color','length','tilt','half','rhythm'],dayScores=[91,78,88,72,95,81,69,93,89];
+document.getElementById('dayScores').innerHTML=dayKinds.map((k,i)=>`<div style="--d:${300+i*70}ms">${ring(k)}${dayScores[i]}</div>`).join('');
+const board=[['1','Riya',96],['2','kabir.k',94],['3','SharpOtter41',92],['212','You',84,1]];
+document.getElementById('board').innerHTML=board.map((r,i)=>`<div class="brow${r[3]?' me':''}" style="--d:${i*120}ms"><span class="r"${r[3]?' id="myrank"':''}>#${r[0]}</span><span>${r[1]}</span><span class="r">${r[2]}%</span></div>`).join('')+'<p class="small" style="margin-top:4px">Ranked on your own local day. 1,284 played today.</p>';
+const steps=[['Same nine','Drawn from the date: every phone, iPhone or Android, gets the very same rounds.'],['Three minutes','One go at each. No redos, no peeking at numbers.'],['Your %','The average of the nine, with how far off you were on each.'],['Share it','A card and a row of coloured squares for the group chat.']];
+document.getElementById('steps').innerHTML=steps.map(s=>`<div class="step block surf"><span class="wide">${s[0]}</span><p>${s[1]}</p></div>`).join('');
+
+const levels=[['LV 1',1,'Rounds 1–3'],['LV 2',1.25,'Rounds 4–6'],['LV 3',1.5,'Rounds 7–9'],['LV 4',1.75,'Rounds 10–12'],['LV 5',2,'Round 13 on']];
+document.getElementById('levels').innerHTML=levels.map((l,i)=>`<div class="lv"><b>${l[0]}</b><div class="track"><div class="fill" style="--d:${i*160}ms;--w:${l[1]/2*100}%;width:${l[1]/2*100}%">${l[2]}</div></div><span class="num m">×${l[1]}</span></div>`).join('');
+
+const types=[['TRUE NORTH','No lean at all. Your senses tell it straight.'],['THE MAXIMALIST','Later, wider, bigger, faster. Your senses turn the world up a notch, every time.'],['THE MINIMALIST','Sooner, tighter, smaller, slower. Your senses play the world down, very steadily.'],['THE DAREDEVIL','You go big, but never by the same amount twice.'],['THE DOUBTER','You hold back, but never by the same amount twice.'],['THE WILDCARD','No lean, but your guesses land all over. Nobody can predict you, not even you.']];
+document.getElementById('types').innerHTML=types.map((t,i)=>`<div class="type block" style="--d:${i*110}ms"><b>${t[0]}</b><p>${t[1]}</p></div>`).join('');
+
+const perks=[['#2EC892','Unlimited sprints','Free players get 3 sprints and 10 practice rounds a day.','<path d="M6 12c0-2 1.5-3.5 3.3-3.5 3.2 0 4.2 7 7.4 7 1.8 0 3.3-1.5 3.3-3.5S18.5 8.5 16.7 8.5c-3.2 0-4.2 7-7.4 7C7.5 15.5 6 14 6 12z" fill="none" stroke="#151413" stroke-width="2.6"/>'],
+ ['#4C86FF','The archive','Missed a day? Play every past daily.','<rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="#151413" stroke-width="2.4"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="#151413" stroke-width="2.4" stroke-linecap="round"/>'],
+ ['#FF94C9','Big parties','Up to 8 players, plus Marathon: all 9 senses.','<circle cx="12" cy="8" r="3.2" fill="#151413"/><circle cx="5.5" cy="10" r="2.5" fill="#151413"/><circle cx="18.5" cy="10" r="2.5" fill="#151413"/><path d="M6 20c0-4 2.7-6.5 6-6.5s6 2.5 6 6.5zM1 19c0-2.6 1.8-4.5 4.4-4.5M23 19c0-2.6-1.8-4.5-4.4-4.5" fill="#151413" stroke="#151413" stroke-width="1.5"/>'],
+ ['#FF5B37','Keep it ad-free','Exactly has no ads. Pro is how it stays that way.','<path d="M12 20s-8-4.7-8-10.5C4 6.5 6.2 4.5 8.6 4.5c1.6 0 2.7.9 3.4 2 .7-1.1 1.8-2 3.4-2C17.8 4.5 20 6.5 20 9.5 20 15.3 12 20 12 20z" fill="#151413"/>']];
+document.getElementById('perks').innerHTML=perks.map(p=>`<div class="perk"><span class="ring" style="background:${p[0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${p[3]}</svg></span><div><b>${p[1]}</b><span class="muted">${p[2]}</span></div></div>`).join('');
+
+const faqs=[
+ ['When does the daily set change?','At midnight, your local time. Everyone gets the same nine on the same day, so you can compare with friends.'],
+ ['Why can I only play the daily once?','So everyone\u2019s score means the same thing. For as much play as you like, use Sprint or practise a single game.'],
+ ['How do streaks work?','Finish the daily set and your streak grows by one. Miss a whole day and it starts again. Tap the flame on home to see your calendar and milestones.'],
+ ['Do I need an account?','No. You can play everything without one. Picking a board name makes a quiet anonymous account; signing in with Apple or Google is only there to bring your progress back on a new phone.'],
+ ['Can iPhone and Android friends play together?','Yes. The daily set, the board and dare codes are the same on both, and a signed-in save moves between them.'],
+ ['Is Pro a subscription?','No. It is one payment, and it\u2019s yours for good. Restore it from Settings on a new phone.']
+];
+document.getElementById('faqs').innerHTML=faqs.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+
+// Scoring curve, drawn at its own width.
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const svg=document.getElementById('curve');
+const drawCurve=()=>{
+  const w=svg.clientWidth||400,h=220,p=28,pts=[];
+  for(let i=0;i<=80;i++){const x=i/80*4,s=100/(1+x*x);pts.push([p+(w-2*p)*x/4,h-p-(h-2*p)*s/100])}
+  const col=getComputedStyle(svg).color;
+  const hx=p+(w-2*p)/4,hy=h-p-(h-2*p)*.5;
+  svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  const line=`M${pts.map(q=>q.join(',')).join('L')}`;
+  svg.innerHTML=`<path class="area" d="${line}L${w-p},${h-p}L${p},${h-p}Z" fill="#FF5B37" opacity=".9"/>
+  <path class="ln" pathLength="1" d="${line}" fill="none" stroke="${col}" stroke-width="3"/>
+  <path d="M${p},${h-p}H${w-p}" stroke="${col}" stroke-width="2"/>
+  <path d="M${hx},${hy}V${h-p}M${p},${hy}H${hx}" stroke="${col}" stroke-width="2" stroke-dasharray="4 4"/>
+  <circle cx="${hx}" cy="${hy}" r="6" fill="#FFC83D" stroke="${col}" stroke-width="2.5"/>
+  <circle cx="${p}" cy="${p}" r="6" fill="#FFC83D" stroke="${col}" stroke-width="2.5"/>
+  <text x="${p+12}" y="${p+5}" font-family="Archivo" font-weight="900" font-size="13" fill="${col}">100 · exact</text>
+  <text x="${hx+12}" y="${hy-8}" font-family="Archivo" font-weight="900" font-size="13" fill="${col}">50 · the game's half-score</text>
+  <text x="${w-p}" y="${h-8}" text-anchor="end" font-family="Archivo" font-weight="800" font-size="12" fill="${col}">further off →</text>
+  ${reduce?'':`<circle r="7" fill="#FFFBF3" stroke="${col}" stroke-width="2.5" opacity="0"><set attributeName="opacity" to="1" begin="1.8s"/><animateMotion dur="2.8s" begin="1.8s" repeatCount="indefinite" path="${line}" calcMode="spline" keyTimes="0;1" keySplines=".55 0 .45 1"/></circle>`}`;
+};
+const ro=new ResizeObserver(drawCurve);ro.observe(svg);
+
+// The playable phone: Time, Angle and Count, scored like the app.
+const score=(err,half)=>Math.max(0,Math.min(100,Math.round(100/(1+(err/half)**2))));
+const verdict=s=>s>=97?'EXACTLY.':s>=88?'DEAD ON':s>=70?'CLOSE':s>=50?'NOT BAD':s>=25?'MEH':'WAY OFF';
+const tier=p=>tiers.find(t=>p>=t[1]);
+const square=s=>s>=88?'🟩':s>=65?'🟨':s>=35?'🟧':'🟥';
+const rand=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const screen=document.getElementById('screen'),stage=document.getElementById('stage'),panel=document.getElementById('panel'),segs=[...document.querySelectorAll('#segs i')];
+let round=0,results=[];
+const setSegs=()=>segs.forEach((s,i)=>{s.className=i<round?'on':i===round?'now':''});
+
+const show=(r)=>{
+  results.push(r);
+  panel.innerHTML=`<div class="top"><span class="num" id="cnt">0</span><span class="wide" style="font-size:15px;opacity:.5">/100</span><span class="chip verdict" style="background:${C[r.k]};color:#151413">${verdict(r.s)}</span></div><div class="head">${r.head}</div><button class="btn lock" id="next">${round<2?'NEXT ROUND →':'SEE RESULTS →'}</button>`;
+  panel.classList.add('up');
+  let n=0;const t=setInterval(()=>{n=Math.min(r.s,n+Math.max(1,Math.ceil(r.s/18)));document.getElementById('cnt').textContent=n;if(n>=r.s)clearInterval(t)},30);
+  document.getElementById('next').onclick=()=>{panel.classList.remove('up');round++;setSegs();setTimeout(()=>round<3?start():final(),250)};
+};
+
+const timeRound=()=>{
+  const target=rand(250,500)/100;
+  screen.style.background=C.time;
+  stage.innerHTML=`<div class="kind">ROUND 1 OF 3 · TIME</div><div class="ask">Stop the clock at exactly ${target.toFixed(2)} s</div><div class="pad" id="pad" role="button" tabindex="0" aria-label="Tap to start, tap again to stop"><span class="num big" id="clock">0.00</span><span class="hint" id="hint">TAP TO START</span></div>`;
+  const pad=document.getElementById('pad'),clock=document.getElementById('clock'),hint=document.getElementById('hint');
+  let t0=0,raf=0,state=0;
+  const tick=()=>{const e=(performance.now()-t0)/1000;clock.textContent=e<1?e.toFixed(2):'?.??';raf=requestAnimationFrame(tick)};
+  const tap=()=>{
+    if(state===0){state=1;t0=performance.now();hint.textContent='TAP TO STOP';raf=requestAnimationFrame(tick)}
+    else if(state===1){state=2;cancelAnimationFrame(raf);const e=(performance.now()-t0)/1000,d=e-target;clock.textContent=e.toFixed(2);hint.textContent=`TARGET ${target.toFixed(2)}`;
+      const s=score(Math.abs(d),.35);show({k:'time',s,head:Math.abs(d)<.005?'Exactly on time':`${Math.abs(d).toFixed(2)} s too ${d>0?'late':'early'}`,short:`${Math.abs(d).toFixed(2)} s`})}
+  };
+  pad.addEventListener('pointerdown',e=>{e.preventDefault();tap()});
+  pad.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();tap()}});
+};
+
+const angleRound=()=>{
+  let d;do{d=rand(20,160)}while([45,90,135].some(a=>Math.abs(a-d)<=2));
+  screen.style.background=C.angle;
+  stage.innerHTML=`<div class="kind">ROUND 2 OF 3 · ANGLE</div><div class="ask">Open it to exactly ${d}°</div><div class="pad" id="pad" style="cursor:grab"><svg id="ang" viewBox="0 0 260 260" width="100%" height="100%" aria-label="Drag the arm to set the angle"><circle cx="130" cy="170" r="9" fill="#151413"/><path d="M130 170H240" stroke="#151413" stroke-width="9" stroke-linecap="round"/><path id="arm" stroke="#151413" stroke-width="9" stroke-linecap="round"/><path id="arc" fill="none" stroke="#FF5B37" stroke-width="5"/></svg><span class="hint">DRAG THE ARM</span></div><button class="btn lock" id="lockA">LOCK IT</button>`;
+  const svgA=document.getElementById('ang'),arm=document.getElementById('arm'),arc=document.getElementById('arc');
+  let a=rand(10,170);
+  const draw=()=>{const r=a*Math.PI/180,x=130+105*Math.cos(r),y=170-105*Math.sin(r);arm.setAttribute('d',`M130 170L${x.toFixed(1)} ${y.toFixed(1)}`);
+    const ax=130+34*Math.cos(r),ay=170-34*Math.sin(r);arc.setAttribute('d',`M164 170A34 34 0 0 0 ${ax.toFixed(1)} ${ay.toFixed(1)}`)};
+  draw();
+  const move=e=>{const b=svgA.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*260-130,y=170-(e.clientY-b.top)/b.height*260;a=Math.max(1,Math.min(179,Math.atan2(Math.max(y,-5),x)*180/Math.PI));draw()};
+  let drag=false;
+  svgA.addEventListener('pointerdown',e=>{drag=true;svgA.setPointerCapture(e.pointerId);move(e)});
+  svgA.addEventListener('pointermove',e=>{if(drag)move(e)});
+  svgA.addEventListener('pointerup',()=>drag=false);
+  document.getElementById('lockA').onclick=()=>{const g=Math.round(a),e=g-d,s=score(Math.abs(e),5);document.getElementById('lockA').disabled=true;
+    show({k:'angle',s,head:e===0?'Spot on':`${Math.abs(e)}° too ${e>0?'wide':'narrow'} (you made ${g}°)`,short:`${Math.abs(e)}°`})};
+};
+
+const countRound=()=>{
+  const n=rand(18,60);
+  screen.style.background=C.count;
+  stage.innerHTML=`<div class="kind">ROUND 3 OF 3 · COUNT</div><div class="ask">How many dots? Don't count. Guess.</div><div class="pad" id="pad" style="cursor:default"><svg id="dots" viewBox="0 0 260 260" width="100%" height="100%"></svg><span class="hint" id="hint">GET READY</span></div><div id="ctl" style="display:grid;gap:8px"></div>`;
+  const dots=document.getElementById('dots'),hint=document.getElementById('hint'),ctl=document.getElementById('ctl');
+  const pts=[];let tries=0;while(pts.length<n&&tries<5000){tries++;const x=rand(24,236),y=rand(24,236);if(pts.every(p=>(p[0]-x)**2+(p[1]-y)**2>360))pts.push([x,y])}
+  setTimeout(()=>{hint.textContent='';dots.innerHTML=pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="7" fill="#151413"/>`).join('');
+    setTimeout(()=>{dots.innerHTML='';hint.textContent='GONE. HOW MANY?';
+      ctl.innerHTML=`<span class="num guess" id="g">30</span><input class="range" id="r" type="range" min="1" max="100" value="30" aria-label="Your guess"><button class="btn lock" id="lockC">LOCK IT</button>`;
+      const r=document.getElementById('r'),g=document.getElementById('g');document.getElementById('pad').style.flex='0 0 30%';
+      r.oninput=()=>g.textContent=r.value;
+      document.getElementById('lockC').onclick=()=>{const v=+r.value,e=v-pts.length,s=score(Math.abs(e)/pts.length*100,15);document.getElementById('lockC').disabled=true;
+        dots.innerHTML=pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="7" fill="#151413"/>`).join('');
+        show({k:'count',s,head:e===0?'Exactly right!':`${Math.abs(e)} too ${e>0?'many':'few'} (there were ${pts.length})`,short:e===0?'exact':`${Math.abs(e)} off`})};
+    },750)},900);
+};
+
+const final=()=>{
+  const pct=Math.round(results.reduce((a,r)=>a+r.s,0)/results.length),t=tier(pct),emo={time:'⏱️',angle:'📐',count:'🔢'};
+  const text=`Exactly taste: I'm ${pct}% exact 🎯\n`+results.map(r=>`${emo[r.k]}${square(r.s)} ${r.short}`).join('\n');
+  screen.style.background='#FFC83D';
+  stage.innerHTML=`<div class="kind">YOUR TASTE</div><div class="ask">You're</div><span class="num" style="font-size:112px;line-height:.85">${pct}%</span><div class="ask" style="font-size:30px">EXACT.</div><div class="chip" style="justify-self:start;background:#151413;color:#FFFBF3;border-color:#151413">${t[0]}</div><div class="share">${text}</div><div style="display:flex;gap:8px"><button class="btn" id="copy" style="flex:1;min-height:48px;font-size:14px;box-shadow:3px 3px 0 #151413">COPY</button><button class="btn lock" id="again" style="flex:1;min-height:48px;font-size:14px">AGAIN</button></div>`;
+  stage.querySelector('.share').style.flex='1';
+  document.getElementById('copy').onclick=async e=>{try{await navigator.clipboard.writeText(text);e.target.textContent='COPIED'}catch{e.target.textContent='SELECT IT ↑'}};
+  document.getElementById('again').onclick=()=>{round=0;results=[];setSegs();start()};
+  if(pct>=70)confetti(innerWidth*.72,innerHeight*.45);
+};
+
+const start=()=>{setSegs();[timeRound,angleRound,countRound][round]()};
+start();
+
+// ---------- Motion ----------
+// Films from the app, dealt onto the table.
+const films=[['daily','THE DAILY','#FFC83D',-7,26],['sprint','SPRINT','#5BD0F2',-3,6],['twins','TWINS','#9C7CFF',0,-10],['party','PARTY','#FF94C9',3,6],['results','RESULTS','#2EC892',7,26]];
+const filmsEl=document.getElementById('films');
+filmsEl.innerHTML=films.map((f,i)=>`<figure class="film" style="--c:${f[2]};--r:${f[3]}deg;--y:${f[4]}px;--d:${i*110}ms;margin:0"><div class="vphone"><video muted loop playsinline preload="none" poster="media/${f[0]}.jpg" data-src="media/${f[0]}.mp4" aria-label="${f[1]} recorded in the app"${reduce?' controls':''}></video></div><figcaption class="chip">${f[1]}</figcaption></figure>`).join('');
+const scrollFilm=dir=>{const w=filmsEl.querySelector('.film').getBoundingClientRect().width;filmsEl.scrollBy({left:dir*(w+20),behavior:reduce?'auto':'smooth'})};
+document.getElementById('fprev').onclick=()=>scrollFilm(-1);
+document.getElementById('fnext').onclick=()=>scrollFilm(1);
+filmsEl.addEventListener('keydown',e=>{if(e.key==='ArrowRight')scrollFilm(1);if(e.key==='ArrowLeft')scrollFilm(-1)});
+const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;if(!reduce)v.play().catch(()=>{})}else if(!v.paused)v.pause()}),{threshold:.2});
+document.querySelectorAll('video[data-src]').forEach(v=>vio.observe(v));
+
+// Headline letters drop in, and hop when touched.
+const h1=document.querySelector('h1');
+{const t=h1.textContent;h1.setAttribute('aria-label',t);let i=0;
+ h1.innerHTML=t.split(' ').map(w=>`<span class="w" aria-hidden="true">${[...w].map(c=>{i++;return `<span class="ch" style="--i:${i};--rot:${(i%2?-1:1)*(9+(i*7)%17)}deg">${c}</span>`}).join('')}</span>`).join(' ')}
+h1.querySelectorAll('.ch').forEach(c=>{
+  c.addEventListener('animationend',()=>{c.classList.remove('hop');c.classList.add('done')});
+  c.addEventListener('pointerenter',()=>{if(c.classList.contains('done')&&!reduce){c.classList.add('hop')}});
+});
+const endh=document.getElementById('endh');
+{const t=endh.textContent;endh.setAttribute('aria-label',t);let i=0;
+ endh.innerHTML=t.split(' ').map(w=>`<span class="w" aria-hidden="true">${[...w].map(c=>`<span class="ch" style="--i:${i++}">${c}</span>`).join('')}</span>`).join(' ')}
+// Section titles rise word by word.
+document.querySelectorAll('h2:not(#endh)').forEach(h=>{h.innerHTML=h.textContent.split(' ').map((w,i)=>`<span class="wm"><span class="wd" style="--d:${i*70}ms">${w}</span></span>`).join(' ')});
+
+// Cards fly in as they come into view.
+const rvIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const el=e.target;el.classList.add('shown');rvIO.unobserve(el);setTimeout(()=>el.classList.add('done'),1300)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+['#nine .game','#steps .step','.friend','#perks .perk','.trust .card','#faqs details'].forEach(sel=>document.querySelectorAll(sel).forEach((el,i)=>{
+  el.classList.add('rv');el.style.setProperty('--d',(i%3)*90+Math.floor(i/3)*50+'ms');el.style.setProperty('--r',(i%2?4:-4)+'deg');rvIO.observe(el)}));
+// The nine tilt under the pointer.
+document.querySelectorAll('#nine .game').forEach(g=>{
+  g.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const b=g.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;g.style.setProperty('--tx',((.5-y)*12).toFixed(1)+'deg');g.style.setProperty('--ty',((x-.5)*14).toFixed(1)+'deg')});
+  g.addEventListener('pointerleave',()=>{g.style.setProperty('--tx','0deg');g.style.setProperty('--ty','0deg')});
+});
+
+// One-shot plays when a piece scrolls into view.
+const count=(el,from,to,ms,fmt)=>{if(reduce){el.textContent=fmt(to);return}const t0=performance.now();const f=now=>{const k=Math.min(1,(now-t0)/ms),e=1-(1-k)**3;el.textContent=fmt(Math.round(from+(to-from)*e));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const on={
+  daycard:()=>count(document.getElementById('daypct'),0,84,1300,v=>v+'%'),
+  board:()=>setTimeout(()=>count(document.getElementById('myrank'),1284,212,1400,v=>'#'+v),reduce?0:700),
+  multwrap:()=>playMult(),
+  darecard:()=>scramble(),
+  get:()=>{if(!reduce)confetti(innerWidth/2,innerHeight*.35)}
+};
+const playIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const el=e.target;el.classList.add('play');playIO.unobserve(el);on[el.id]?.()}}),{threshold:.3});
+document.querySelectorAll('h2,.anim').forEach(el=>playIO.observe(el));
+
+// Next set: a real countdown to your midnight.
+const nextset=document.getElementById('nextset');
+const tickNext=()=>{const n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1),s=Math.max(0,Math.floor((m-n)/1000));nextset.textContent=`NEXT SET IN ${String(s/3600|0).padStart(2,'0')}:${String(s/60%60|0).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`};
+tickNext();setInterval(tickNext,1000);
+
+// Sprint multiplier climbs level by level.
+const mult=document.getElementById('mult');
+const playMult=()=>{if(reduce)return;[1,1.25,1.5,1.75,2].forEach((m,i)=>setTimeout(()=>{mult.textContent='×'+m;mult.classList.remove('bumpit');void mult.offsetWidth;mult.classList.add('bumpit')},i*420))};
+mult.addEventListener('pointerenter',playMult);
+
+// Dare code shuffles into place.
+const dare=document.getElementById('darecode'),code=dare.textContent,abc='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+let scr=0;
+const scramble=()=>{if(reduce)return;clearInterval(scr);let f=0;scr=setInterval(()=>{f++;dare.textContent=[...code].map((c,i)=>c==='-'||i<f/2?c:abc[Math.random()*abc.length|0]).join('');if(f/2>=code.length)clearInterval(scr)},40)};
+document.getElementById('darecard').addEventListener('pointerenter',scramble);
+
+// Scroll progress.
+const prog=document.getElementById('prog');
+const onScroll=()=>{const h=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${h>0?scrollY/h:0})`};
+addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});onScroll();
+
+// The hero leans toward the pointer.
+const hero=document.getElementById('top');
+hero.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||reduce)return;const b=hero.getBoundingClientRect();hero.style.setProperty('--mx',((e.clientX-b.left)/b.width*2-1).toFixed(3));hero.style.setProperty('--my',((e.clientY-b.top)/b.height*2-1).toFixed(3))});
+hero.addEventListener('pointerleave',()=>{hero.style.setProperty('--mx',0);hero.style.setProperty('--my',0)});
+
+// Flat confetti.
+function confetti(x,y){
+  if(reduce)return;
+  let cv=document.getElementById('confetti');
+  if(!cv){cv=document.createElement('canvas');cv.id='confetti';document.body.appendChild(cv)}
+  const dpr=Math.min(2,devicePixelRatio||1);cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;
+  const ctx=cv.getContext('2d');ctx.scale(dpr,dpr);
+  const cols=Object.values(C).concat(['#151413']);
+  const ps=Array.from({length:150},()=>({x,y,vx:(Math.random()-.5)*16,vy:-Math.random()*15-4,r:Math.random()*6.28,vr:(Math.random()-.5)*.4,w:6+Math.random()*8,h:4+Math.random()*7,c:cols[Math.random()*cols.length|0],round:Math.random()<.35}));
+  const t0=performance.now();
+  const f=now=>{const t=now-t0;ctx.clearRect(0,0,innerWidth,innerHeight);
+    for(const p of ps){p.vy+=.42;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.strokeStyle='#151413';ctx.lineWidth=1.5;
+      if(p.round){ctx.beginPath();ctx.arc(0,0,p.h*.7,0,6.28);ctx.fill();ctx.stroke()}else{ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.strokeRect(-p.w/2,-p.h/2,p.w,p.h)}ctx.restore()}
+    if(t<3200)requestAnimationFrame(f);else ctx.clearRect(0,0,innerWidth,innerHeight)};
+  requestAnimationFrame(f);
+}
+document.querySelectorAll('.end .btn').forEach(b=>b.addEventListener('click',e=>confetti(e.clientX,e.clientY)));
+
+// A reticle that follows the mouse; a click anywhere is a shot.
+if(matchMedia('(pointer: fine)').matches&&!reduce){
+  const cur=document.createElement('div');cur.id='cur';document.body.appendChild(cur);
+  let tx=0,ty=0,cx=0,cy=0;
+  addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;tx=e.clientX;ty=e.clientY;cur.classList.add('on');cur.classList.toggle('big',!!e.target.closest('a,button,summary,.pad,input,.film,.hb .ring,#mult'))});
+  document.addEventListener('pointerleave',()=>cur.classList.remove('on'));
+  const loop=()=>{cx+=(tx-cx)*.22;cy+=(ty-cy)*.22;cur.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(loop)};loop();
+  const words=[['EXACTLY.','#FFC83D'],['DEAD ON','#2EC892'],['CLOSE','#B9E14B'],['NOT BAD','#5BD0F2'],['MEH','#FF9B30'],['WAY OFF','#FF5B37']];
+  addEventListener('pointerdown',e=>{
+    if(e.pointerType!=='mouse'||e.target.closest('a,button,summary,input,.pad,video,.film,details,.share'))return;
+    const p=document.createElement('div');p.className='ping';p.style.left=e.clientX+'px';p.style.top=e.clientY+'px';document.body.appendChild(p);setTimeout(()=>p.remove(),700);
+    const w=words[Math.random()**1.6*words.length|0];const d=document.createElement('div');d.className='word';d.textContent=w[0];d.style.background=w[1];d.style.left=e.clientX+'px';d.style.top=e.clientY-24+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),1200);
+  });
+}
+}
+</script>
+</body>
+</html>

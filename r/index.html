@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Exactly: one-round dare</title>
+<meta name="description" content="A friend dared you to one round of Exactly. Ten seconds, no app needed. Same question for both of you.">
+<meta name="theme-color" content="#FF5B37">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400..800&display=swap" rel="stylesheet">
+<style>
+:root{--fix:#151413;--cream:#FFFBF3;--paper:#F3EEE3;
+  --tomato:#FF5B37;--violet:#9C7CFF;--sun:#FFC83D;--mint:#2EC892;--blue:#4C86FF;--pink:#FF94C9;--lime:#B9E14B;--orange:#FF9B30;--sky:#5BD0F2;--orchid:#E07CF0;
+  --wide:"Archivo",system-ui,sans-serif;--text:"Inter",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg,var(--tomato));color:var(--fix);font:16px/1.45 var(--text);-webkit-font-smoothing:antialiased;
+  transition:background-color .25s;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+main{min-height:100%;max-width:460px;margin:0 auto;display:flex;flex-direction:column;
+  padding:calc(env(safe-area-inset-top) + 14px) 22px calc(env(safe-area-inset-bottom) + 20px)}
+.wide{font-family:var(--wide);font-stretch:125%;font-weight:900;line-height:1.02}
+.num{font-family:var(--wide);font-stretch:62%;font-weight:900;font-variant-numeric:tabular-nums;line-height:.9}
+.lbl{font:800 13px var(--wide);font-stretch:125%;letter-spacing:.03em}
+.top{display:flex;align-items:center;gap:10px;min-height:44px}
+.logo{font:900 22px var(--wide);font-stretch:125%;text-decoration:none;color:inherit}
+.chip{display:inline-block;padding:7px 12px;border-radius:99px;border:2px solid var(--fix);background:var(--cream);font:900 11px var(--wide);font-stretch:125%;letter-spacing:.03em;white-space:nowrap}
+.sp{flex:1}
+.block{border:2.5px solid var(--fix);border-radius:24px;background:var(--cream);box-shadow:5px 5px 0 var(--fix)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:60px;padding:0 18px;border-radius:18px;border:2.5px solid var(--fix);
+  font:900 17px var(--wide);font-stretch:125%;text-decoration:none;cursor:pointer;box-shadow:4px 4px 0 var(--fix);transition:transform .08s,box-shadow .08s;
+  color:var(--cream);background:var(--fix);user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--fix)}
+.btn.light{background:var(--cream);color:var(--fix)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.muted{opacity:.72}
+.stack{display:flex;flex-direction:column;gap:14px}
+.grow{flex:1}
+/* Intro */
+.badge{width:118px;height:118px;border-radius:50%;background:var(--cream);border:3px solid var(--fix);box-shadow:6px 6px 0 var(--fix);display:grid;place-items:center;transform:rotate(-8deg)}
+.badge svg{width:52px;height:52px}
+.title{font-size:clamp(52px,17vw,76px)}
+/* Rounds */
+.ask{font:800 14px var(--wide);font-stretch:125%;letter-spacing:.04em;text-align:center}
+.target{text-align:center;font-size:104px}
+.card{padding:18px;text-align:center}
+.pad{touch-action:none;user-select:none;-webkit-user-select:none}
+.round-btn{width:210px;height:210px;border-radius:50%;border:3px solid var(--fix);background:var(--cream);box-shadow:7px 7px 0 var(--fix);
+  font:900 30px var(--wide);font-stretch:125%;display:grid;place-items:center;margin:0 auto;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+.round-btn.on{background:var(--fix);color:var(--cream)}
+.round-btn:active{transform:translate(7px,7px);box-shadow:0 0 0 var(--fix)}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.key{height:54px;border-radius:14px;border:2.5px solid var(--fix);background:var(--cream);box-shadow:3px 3px 0 var(--fix);font:900 30px var(--wide);font-stretch:62%;cursor:pointer;touch-action:manipulation}
+.key:active{transform:translate(3px,3px);box-shadow:none}
+.key.ok{background:var(--fix);color:var(--cream);font:900 18px var(--wide);font-stretch:125%}
+.slider{display:flex;flex-direction:column;gap:6px}
+.track{position:relative;height:42px;border-radius:21px;border:2.5px solid var(--fix);touch-action:none;cursor:pointer}
+.knob{position:absolute;top:2px;width:34px;height:34px;border-radius:50%;background:var(--cream);border:3px solid var(--fix);pointer-events:none}
+.bar{height:14px;border-radius:7px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:7px}
+.beats{display:flex;gap:8px;justify-content:center}
+.beats i{width:18px;height:18px;border-radius:50%;border:2.5px solid var(--fix);background:transparent}
+.beats i.on{background:var(--fix)}
+/* Result */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.side{padding:14px;border-radius:18px;border:2.5px solid var(--fix);background:var(--paper);position:relative}
+.side.win{background:var(--cream);box-shadow:4px 4px 0 var(--fix)}
+.side .num{font-size:64px}
+.side.lose .num{opacity:.5}
+.crown{position:absolute;top:10px;right:10px;width:22px;height:22px}
+.small{font-size:13.5px}
+a.plain{color:inherit;font-weight:700}
+.fade{animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 24px);transform:translateX(-50%);background:var(--fix);color:var(--cream);
+  padding:12px 18px;border-radius:99px;font:900 13px var(--wide);font-stretch:125%;z-index:9}
+</style>
+</head>
+<body>
+<main id="app" aria-live="polite"></main>
+<noscript><p style="padding:24px">This dare needs JavaScript to play.</p></noscript>
+<script>
+"use strict";
+/* ---------------------------------------------------------------------------------------------
+   Exactly: one round of the game in a browser, for a friend who got a dare link and has no app.
+   The code after the # is the same one the iPhone and Android apps write (Core/Models/RoundDare):
+     1.time.340.93.Riya   -> stop the clock at 3.40 s, the sender scored 93, from Riya
+   Scoring is the apps' own: score = round(100 / (1 + (error / halfScore)^2)).
+   Five games work here (time, colour, angle, count, rhythm). Tilt, half, balance and length need
+   the app (motion sensor, or drawing that the web can't match fairly), so those say so.
+--------------------------------------------------------------------------------------------- */
+
+const KINDS = {
+  time:    {title:"TIME",    tint:"var(--tomato)", half:0.35, sense:"Inner clock",  web:true,
+            how:"Tap to start the clock. It vanishes after one second. Tap again the moment you think it hits the target."},
+  color:   {title:"COLOUR",  tint:"var(--violet)", half:14,   sense:"Colour memory",web:true,
+            how:"A colour fills the screen for three seconds. Then rebuild it from memory."},
+  angle:   {title:"ANGLE",   tint:"var(--sun)",    half:5,    sense:"Angle eye",    web:true,
+            how:"Drag the arm until the gap between the two lines is exactly the angle. No numbers to help you."},
+  tilt:    {title:"TILT",    tint:"var(--mint)",   half:6,    sense:"Body sense",   web:false,
+            how:"Hold your phone upright and turn it like a steering wheel. Tap the screen the moment you're exactly there."},
+  half:    {title:"HALF",    tint:"var(--blue)",   half:4,    sense:"Fair cut",     web:false,
+            how:"One straight swipe. Cut the shape into two pieces of exactly the same size. No redos."},
+  count:   {title:"COUNT",   tint:"var(--lime)",   half:15,   sense:"Number sense", web:true,
+            how:"Dots flash for less than a second. Don't try to count them. Just guess how many."},
+  balance: {title:"BALANCE", tint:"var(--orange)", half:10,   sense:"Balance point",web:false,
+            how:"Tap the one spot where this shape would balance perfectly on a pin."},
+  length:  {title:"LENGTH",  tint:"var(--sky)",    half:6,    sense:"Length eye",   web:false,
+            how:"Remember the bar. It vanishes when you start drawing. Draw a line exactly as long."},
+  rhythm:  {title:"RHYTHM",  tint:"var(--orchid)", half:8,    sense:"Inner beat",   web:true,
+            how:"Feel four beats. Then keep the same beat going on your own for eight taps."},
+};
+const ORDER = ["time","color","angle","tilt","half","count","balance","length","rhythm"];
+
+/* Simple flat glyphs for each game (the apps use SF Symbols / Material icons). */
+const GLYPH = {
+  time:'<circle cx="12" cy="13.5" r="8" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M12 13.5V9M9.5 2.5h5M18.5 6l1.6-1.6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>',
+  color:'<path d="M14.5 3.5l6 6-2 2-1-1-8.5 8.5-3.5 1 1-3.5L15 8l-1-1z" fill="currentColor"/>',
+  angle:'<path d="M4 20L13 4M4 20h16M9 11.5a9 9 0 0 1 3.6 8.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>',
+  tilt:'<rect x="6" y="3" width="12" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2.6" transform="rotate(-20 12 12)"/>',
+  half:'<circle cx="6" cy="7" r="3" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="6" cy="17" r="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M8.5 8.5L20 18M8.5 15.5L20 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
+  count:'<g fill="currentColor"><circle cx="6" cy="6" r="2.4"/><circle cx="12" cy="6" r="2.4"/><circle cx="18" cy="6" r="2.4"/><circle cx="6" cy="12" r="2.4"/><circle cx="12" cy="12" r="2.4"/><circle cx="18" cy="12" r="2.4"/><circle cx="6" cy="18" r="2.4"/><circle cx="12" cy="18" r="2.4"/><circle cx="18" cy="18" r="2.4"/></g>',
+  balance:'<path d="M12 4v15M5 19h14M4 9h16M7 9l-3 6h6zM17 9l-3 6h6z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>',
+  length:'<rect x="2.5" y="8" width="19" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M7 8v3.5M11 8v4.5M15 8v3.5M19 8v4.5" stroke="currentColor" stroke-width="2"/>',
+  rhythm:'<path d="M9 3h6l4 18H5zM12 17L17 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>',
+};
+const glyph = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${GLYPH[k]}</svg>`;
+const CROWN = '<svg class="crown" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 7.5l4.6 4.5L12 5l4.4 7L21 7.5l-1.8 10H4.8zM5 18.8h14V21H5z"/><circle cx="3" cy="6.2" r="1.6" fill="currentColor"/><circle cx="12" cy="3.6" r="1.6" fill="currentColor"/><circle cx="21" cy="6.2" r="1.6" fill="currentColor"/></svg>';
+
+/* ---------- SplitMix64, bit for bit the apps' (Core/Utilities/SplitMix64) ---------- */
+const M64 = (1n << 64n) - 1n;
+class SplitMix64 {
+  constructor(seed){ this.s = BigInt.asUintN(64, seed); }
+  next(){
+    this.s = (this.s + 0x9E3779B97F4A7C15n) & M64;
+    let z = this.s;
+    z = ((z ^ (z >> 30n)) * 0xBF58476D1CE4E5B9n) & M64;
+    z = ((z ^ (z >> 27n)) * 0x94D049BB133111EBn) & M64;
+    return z ^ (z >> 31n);
+  }
+  int(a, b){ return a + Number(this.next() % BigInt(b - a + 1)); }
+  unit(){ return Number(this.next() >> 11n) / 9007199254740992; }
+  double(a, b){ return a + this.unit() * (b - a); }
+}
+/** The count round's dots, the same picture the apps draw from the same seed (Dots.layout). */
+function dotsLayout(count, seed){
+  const rng = new SplitMix64(seed);
+  const base = 0.9 / Math.sqrt(Math.max(count, 1));
+  const dots = []; let attempts = 0;
+  while (dots.length < count && attempts < 60000){
+    attempts++;
+    const r = base * rng.double(0.32, 0.62);
+    const x = rng.double(-1 + r, 1 - r);
+    const y = rng.double(-1 + r, 1 - r);
+    if (dots.every(d => Math.hypot(d.x - x, d.y - y) > d.r + r + base * 0.16)) dots.push({x, y, r, tint: rng.int(0, 3)});
+  }
+  return dots;
+}
+
+/* ---------- The dare code (Core/Models/RoundDare) ---------- */
+function b36(s){ let v = 0n; for (const ch of s.toLowerCase()){ const d = parseInt(ch, 36); if (isNaN(d)) return null; v = v * 36n + BigInt(d); } return BigInt.asUintN(64, v); }
+function parseDare(raw){
+  const re = new RegExp(`1\\.(${ORDER.join("|")})\\.([0-9a-z_]+)\\.([0-9]{1,3})(\\.[A-Za-z0-9%\\-_~]*)?`, "i");
+  const m = re.exec(raw || ""); if (!m) return null;
+  const kind = m[1].toLowerCase(), score = +m[3];
+  if (score < 0 || score > 100) return null;
+  const f = m[2].toLowerCase().split("_");
+  const int = (i, lo, hi) => { const v = f[i] !== undefined && /^\d+$/.test(f[i]) ? +f[i] : NaN; return v >= lo && v <= hi ? v : null; };
+  let t = null;
+  switch (kind){
+    case "time":  { const c = int(0, 100, 2000); if (c !== null) t = {kind, seconds: c / 100}; break; }
+    case "color": { const h = int(0,0,1000), s = int(1,0,1000), b = int(2,0,1000); if (h!==null && s!==null && b!==null) t = {kind, h:h/1000, s:s/1000, b:b/1000}; break; }
+    case "angle": { const d = int(0,1,179), base = int(1,0,359); if (d!==null && base!==null) t = {kind, deg:d, base}; break; }
+    case "tilt":  { const d = int(0,1,89), cw = int(1,0,1); if (d!==null && cw!==null) t = {kind, deg:d, cw:cw===1}; break; }
+    case "half": case "balance": { const s = b36(f[0] || ""); if (s !== null) t = {kind, seed:s}; break; }
+    case "count": { const n = int(0,1,200), s = b36(f[1] || ""); if (n!==null && s!==null) t = {kind, n, seed:s}; break; }
+    case "length":{ const l = int(0,40,400), v = int(1,0,1); if (l!==null && v!==null) t = {kind, length:l, vertical:v===1}; break; }
+    case "rhythm":{ const b = int(0,40,220); if (b!==null) t = {kind, bpm:b}; break; }
+  }
+  if (!t) return null;
+  let name = null;
+  if (m[4] && m[4].length > 1){ try { name = decodeURIComponent(m[4].slice(1)).slice(0, 16) || null; } catch(e) { name = null; } }
+  return {target: t, score, name};
+}
+function encName(s){ return Array.from(new TextEncoder().encode(s)).map(b => { const c = String.fromCharCode(b); return /[A-Za-z0-9\-_~]/.test(c) ? c : "%" + b.toString(16).toUpperCase().padStart(2, "0"); }).join(""); }
+function params(t){
+  switch (t.kind){
+    case "time": return String(Math.round(t.seconds * 100));
+    case "color": return [t.h, t.s, t.b].map(v => Math.round(v * 1000)).join("_");
+    case "angle": return `${t.deg}_${t.base}`;
+    case "tilt": return `${t.deg}_${t.cw ? 1 : 0}`;
+    case "half": case "balance": return t.seed.toString(36);
+    case "count": return `${t.n}_${t.seed.toString(36)}`;
+    case "length": return `${t.length}_${t.vertical ? 1 : 0}`;
+    case "rhythm": return String(t.bpm);
+  }
+}
+const codeOf = d => ["1", d.target.kind, params(d.target), String(d.score ?? 0), encName(d.name || "")].join(".");
+function challenge(t){
+  switch (t.kind){
+    case "time": return `Stop the clock at exactly ${t.seconds.toFixed(2)} s`;
+    case "color": return "Remember a colour, then rebuild it";
+    case "angle": return `Make an angle of exactly ${t.deg}°`;
+    case "tilt": return `Tilt your phone exactly ${t.deg}°`;
+    case "half": return "Cut a shape exactly in half";
+    case "count": return "Guess the dots. No counting.";
+    case "balance": return "Find where a shape balances";
+    case "length": return "Draw a line exactly as long";
+    case "rhythm": return `Keep a beat of ${t.bpm} BPM`;
+  }
+}
+/** A fresh round for someone who arrived with no code: they play, then send it. */
+function freshDare(){
+  const pick = ["time","color","angle","count","rhythm"][Math.floor(Math.random() * 5)];
+  const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const seed = BigInt.asUintN(64, (BigInt(rnd(0, 2**31)) << 32n) ^ BigInt(rnd(0, 2**31)));
+  const t = {
+    time: {kind:"time", seconds: rnd(300, 990) / 100},
+    color: {kind:"color", h: Math.round(Math.random() * 1000) / 1000, s: rnd(450, 900) / 1000, b: rnd(550, 950) / 1000},
+    angle: {kind:"angle", deg: rnd(20, 160), base: rnd(0, 23) * 15},
+    count: {kind:"count", n: rnd(12, 48), seed},
+    rhythm: {kind:"rhythm", bpm: rnd(72, 132)},
+  }[pick];
+  return {target: t, score: null, name: null};
+}
+
+/* ---------- Scoring (Core/Models/Scoring) ---------- */
+const scoreOf = (err, kind) => { const x = err / KINDS[kind].half; return Math.max(0, Math.min(100, Math.round(100 / (1 + x * x)))); };
+const verdict = s => s >= 97 ? "EXACTLY." : s >= 88 ? "DEAD ON" : s >= 70 ? "CLOSE" : s >= 50 ? "NOT BAD" : s >= 25 ? "MEH" : "WAY OFF";
+
+/* ---------- Colour maths (Core/Utilities/ColorMath) ---------- */
+function rgb([h0, s, v]){
+  const h = ((h0 % 1) + 1) % 1, i = Math.floor(h * 6) % 6, f = h * 6 - Math.floor(h * 6);
+  const p = v * (1 - s), q = v * (1 - f * s), t = v * (1 - (1 - f) * s);
+  return [[v,t,p],[q,v,p],[p,v,t],[p,q,v],[t,p,v],[v,p,q]][i];
+}
+const css = hsb => `rgb(${rgb(hsb).map(c => Math.round(c * 255)).join(",")})`;
+const lin = v => v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+function lab(hsb){
+  const [r, g, b] = rgb(hsb).map(lin);
+  const x = (r * 0.4124 + g * 0.3576 + b * 0.1805) / 0.95047, y = r * 0.2126 + g * 0.7152 + b * 0.0722, z = (r * 0.0193 + g * 0.1192 + b * 0.9505) / 1.08883;
+  const f = t => t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116;
+  return [116 * f(y) - 16, 500 * (f(x) - f(y)), 200 * (f(y) - f(z))];
+}
+const deltaE = (a, b) => { const A = lab(a), B = lab(b); return Math.hypot(A[0] - B[0], A[1] - B[1], A[2] - B[2]); };
+function isLight(hsb){ const c = rgb(hsb).map(lin); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2] > 0.2; }
+function colourFeedback(t, a){
+  let dh = (a[0] - t[0]) * 360; while (dh > 180) dh -= 360; while (dh < -180) dh += 360;
+  const ds = a[1] - t[1], db = a[2] - t[2], parts = [];
+  if (Math.abs(db) >= 0.08) parts.push(db > 0 ? "too bright" : "too dark");
+  if (Math.abs(ds) >= 0.10) parts.push(ds > 0 ? "too vivid" : "too dull");
+  if (Math.abs(dh) >= 10 && t[1] > 0.25) parts.push(`hue ${Math.trunc(Math.abs(dh))}° off`);
+  if (!parts.length) return "Nearly identical";
+  const s = parts.slice(0, 2).join(", "); return s[0].toUpperCase() + s.slice(1);
+}
+
+/* ---------- Sound: a short click, made on the spot (no files) ---------- */
+let audio = null;
+function unlockAudio(){ try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); if (audio.state === "suspended") audio.resume(); } catch(e) {} }
+function click(freq = 880, vol = 0.5, len = 0.07){
+  if (!audio) return;
+  const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
+  o.frequency.value = freq; o.type = "triangle";
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + len);
+  o.connect(g).connect(audio.destination); o.start(t); o.stop(t + len + 0.02);
+}
+const buzz = ms => { try { navigator.vibrate && navigator.vibrate(ms); } catch(e) {} };
+
+/* ---------- Page state ---------- */
+const app = document.getElementById("app");
+// Raw, not decoded: the name inside is percent-encoded and parseDare decodes it (a "." in a name stays %2E).
+const fromHash = parseDare(location.hash.slice(1)) || parseDare(location.search);
+const dare = fromHash || freshDare();
+const making = dare.score === null;          // no code: play one, then send it
+const K = KINDS[dare.target.kind];
+let timers = [];
+const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
+const who = dare.name || "Your friend";
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function setBg(c){ document.body.style.setProperty("--bg", c); }
+function render(html){ app.innerHTML = `<div class="stack grow fade">${html}</div>`; }
+function toast(t){ const el = document.createElement("div"); el.className = "toast"; el.textContent = t; document.body.appendChild(el); setTimeout(() => el.remove(), 2200); }
+const topBar = right => `<div class="top"><a class="logo" href="/">EXACTLY.</a><span class="sp"></span>${right || ""}</div>`;
+
+/* ---------- 1. Intro ---------- */
+function intro(){
+  setBg(K.tint);
+  const over = making ? "ONE ROUND · NO APP NEEDED" : `${esc(who.toUpperCase())} GOT ${dare.score}. BEAT IT.`;
+  render(`
+    ${topBar(`<span class="chip">${making ? "ONE ROUND" : "ONE-ROUND DARE"}</span>`)}
+    <div class="grow"></div>
+    <div class="badge pop">${glyph(dare.target.kind)}</div>
+    <div class="stack" style="gap:6px;margin-top:8px">
+      <div class="lbl">${over}</div>
+      <div class="wide title">${K.title}</div>
+      <div class="lbl muted">${K.sense.toUpperCase()}</div>
+    </div>
+    <p style="font-size:19px;font-weight:600">${esc(challenge(dare.target))}. ${K.web ? K.how : ""}</p>
+    <div class="grow"></div>
+    ${K.web ? `<button class="btn" id="go">GO →</button>
+      <p class="small muted" style="text-align:center">Same question ${making ? "your friend will get" : `${esc(who)} had`}. About ten seconds.</p>`
+    : `<div class="block card" style="text-align:left">
+        <div class="wide" style="font-size:18px">This one needs the app.</div>
+        <p class="small" style="margin-top:6px">${dare.target.kind === "tilt" ? "It uses your phone's motion sensor." : "It needs drawing the web can't score as fairly."} The other five games play right here.</p>
+      </div>
+      <a class="btn" href="exactly://round/${codeOf(dare)}">OPEN IN EXACTLY</a>
+      <a class="btn light" href="/">GET EXACTLY</a>`}
+  `);
+  const go = document.getElementById("go");
+  if (go) go.onclick = () => { unlockAudio(); click(660, 0.25); play(); };
+}
+
+/* ---------- 2. The round ---------- */
+function play(){
+  clearTimers();
+  ({time: timeRound, color: colourRound, angle: angleRound, count: countRound, rhythm: rhythmRound})[dare.target.kind]();
+}
+function lockWith(err, headline, extra){ buzz(40); click(220, 0.5, 0.12); later(() => result(scoreOf(err, dare.target.kind), headline, extra), 650); }
+
+function timeRound(){
+  const T = dare.target.seconds; let start = null, stopped = null, raf = 0;
+  render(`
+    ${topBar(`<span class="chip">TIME</span>`)}
+    <div class="ask" style="margin-top:20px">STOP THE CLOCK AT</div>
+    <div class="target num">${T.toFixed(2)}<span class="wide" style="font-size:34px">s</span></div>
+    <div class="block card"><div class="num" id="clk" style="font-size:76px">0.00</div><div class="lbl muted" id="sub" style="margin-top:6px">CLOCK HIDES AFTER 1 SECOND</div></div>
+    <div class="grow"></div>
+    <div id="b" class="round-btn" role="button" tabindex="0">START</div>
+    <div style="height:14px"></div>`);
+  const clk = document.getElementById("clk"), sub = document.getElementById("sub"), b = document.getElementById("b");
+  const tick = () => {
+    const e = (performance.now() - start) / 1000;
+    if (e < 1){ clk.textContent = e.toFixed(2); clk.style.filter = `blur(${Math.max(0, (e - 0.6) * 28)}px)`; }
+    else { clk.textContent = "?.??"; clk.style.filter = "none"; }
+    raf = requestAnimationFrame(tick);
+  };
+  const press = ev => {
+    ev.preventDefault(); const now = performance.now();
+    if (stopped !== null) return;
+    if (start === null){ start = now; click(990, 0.35); buzz(15); b.textContent = "STOP"; b.classList.add("on"); sub.textContent = "KEEP COUNTING IN YOUR HEAD"; tick(); return; }
+    cancelAnimationFrame(raf);
+    const e = Math.round((now - start) / 10) / 100; stopped = e;
+    const d = e - T;
+    clk.style.filter = "none"; clk.textContent = e.toFixed(2); clk.classList.add("pop");
+    sub.textContent = Math.abs(d) < 0.005 ? "EXACTLY ON TIME" : `${d > 0 ? "+" : "−"}${Math.abs(d).toFixed(2)} s`;
+    b.style.visibility = "hidden";
+    lockWith(Math.abs(e - T), Math.abs(d) < 0.005 ? "Exactly on time" : `${Math.abs(d).toFixed(2)} s too ${d > 0 ? "late" : "early"}`);
+  };
+  b.addEventListener("pointerdown", press);
+  b.addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter") press(e); });
+}
+
+function angleRound(){
+  const {deg, base} = dare.target;
+  let off = (45 + Math.random() * 50) * (Math.random() < 0.5 ? 1 : -1), s = deg + off;
+  if (s < 8 || s > 172) s = deg - off; s = Math.min(172, Math.max(8, s));
+  let arm = base + s, locked = false;
+  render(`
+    ${topBar(`<span class="chip">ANGLE</span>`)}
+    <div class="ask" style="margin-top:20px">MAKE AN ANGLE OF</div>
+    <div class="target num">${deg}°</div>
+    <svg id="fig" class="pad" viewBox="0 0 300 300" style="width:100%;max-height:330px;flex:1;min-height:220px" role="img" aria-label="Two arms; drag to swing one"></svg>
+    <div class="lbl muted" id="hint" style="text-align:center">DRAG TO SWING THE ARM</div>
+    <button class="btn" id="lock">LOCK IT 🔒</button>`);
+  const fig = document.getElementById("fig"), C = 150, R = 114;
+  const pt = (d, len) => [C + Math.cos(d * Math.PI / 180) * len, C - Math.sin(d * Math.PI / 180) * len];
+  const sweep = () => { let d = (arm - base) % 360; if (d > 180) d -= 360; if (d <= -180) d += 360; return d; };
+  const draw = () => {
+    const sw = sweep(); let wedge = `M${C},${C}`;
+    for (let i = 0; i <= 48; i++){ const p = pt(base + sw * i / 48, R * 0.42); wedge += ` L${p[0].toFixed(1)},${p[1].toFixed(1)}`; }
+    const [bx, by] = pt(base, R), [ax, ay] = pt(arm, R);
+    let tgt = "";
+    if (locked){ const side = sw >= 0 ? 1 : -1, [tx, ty] = pt(base + side * deg, R + 12), [lx, ly] = pt(base + side * deg, R + 30);
+      tgt = `<line x1="${C}" y1="${C}" x2="${tx}" y2="${ty}" stroke="var(--tomato)" stroke-width="7" stroke-linecap="round" stroke-dasharray="12 10"/>
+             <text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" style="font:900 10px var(--wide);font-stretch:125%">TARGET</text>`; }
+    fig.innerHTML = `<circle cx="${C}" cy="${C}" r="${R}" fill="none" stroke="rgba(21,20,19,.22)" stroke-width="2" stroke-dasharray="3 9"/>
+      <path d="${wedge} Z" fill="var(--cream)" stroke="var(--fix)" stroke-width="2.5"/>${tgt}
+      <line x1="${C}" y1="${C}" x2="${bx}" y2="${by}" stroke="var(--fix)" stroke-width="8" stroke-linecap="round"/>
+      <line x1="${C}" y1="${C}" x2="${ax}" y2="${ay}" stroke="var(--fix)" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="${ax}" cy="${ay}" r="17" fill="${locked ? "var(--fix)" : "var(--cream)"}" stroke="var(--fix)" stroke-width="3.5"/>
+      <circle cx="${C}" cy="${C}" r="9" fill="var(--fix)"/>`;
+  };
+  const move = ev => {
+    if (locked) return;
+    const r = fig.getBoundingClientRect(), k = 300 / Math.min(r.width, r.height);
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    const dx = (ev.clientX - cx) * k, dy = (cy - ev.clientY) * k;
+    if (Math.hypot(dx, dy) < 18) return;
+    arm = Math.atan2(dy, dx) * 180 / Math.PI; draw();
+  };
+  fig.addEventListener("pointerdown", e => { fig.setPointerCapture(e.pointerId); move(e); });
+  fig.addEventListener("pointermove", e => { if (e.buttons || e.pointerType === "touch") move(e); });
+  document.getElementById("lock").onclick = () => {
+    if (locked) return; locked = true;
+    const made = Math.round(Math.abs(sweep())), d = made - deg;
+    draw(); document.getElementById("lock").style.visibility = "hidden"; document.getElementById("hint").textContent = `YOU MADE ${made}°`;
+    lockWith(Math.abs(d), d === 0 ? "Spot on" : `${Math.abs(d)}° too ${d > 0 ? "wide" : "narrow"}`);
+  };
+  draw();
+}
+
+function countRound(){
+  const dots = dotsLayout(dare.target.n, dare.target.seed), truth = Math.max(1, dots.length);
+  const fills = ["var(--fix)", "var(--tomato)", "var(--blue)", "var(--violet)"];
+  let typed = "", stage = "ready";
+  render(`
+    ${topBar(`<span class="chip">COUNT</span>`)}
+    <div id="head" class="stack" style="gap:4px;align-items:center;margin-top:16px;min-height:120px"></div>
+    <div class="block" id="boardBox" style="aspect-ratio:1;width:100%;max-width:330px;margin:0 auto;border-radius:26px;position:relative;overflow:hidden">
+      <svg id="board" viewBox="-1.08 -1.08 2.16 2.16" style="width:100%;height:100%;display:block"></svg></div>
+    <div class="grow"></div>
+    <div id="keys"></div>`);
+  const head = document.getElementById("head"), board = document.getElementById("board"), keys = document.getElementById("keys");
+  const showDots = on => { board.innerHTML = on ? dots.map(d => `<circle cx="${d.x}" cy="${d.y}" r="${d.r}" fill="${fills[d.tint]}"/>`).join("") : ""; };
+  const headTo = (lbl, big) => { head.innerHTML = `<div class="ask">${lbl}</div><div class="num pop" style="font-size:96px">${big}</div>`; };
+  const pad = () => {
+    keys.innerHTML = `<div class="keys">${["1","2","3","4","5","6","7","8","9","⌫","0","OK"].map(k => `<button class="key${k === "OK" ? " ok" : ""}" data-k="${k}">${k}</button>`).join("")}</div>`;
+    keys.querySelectorAll(".key").forEach(b => b.onclick = () => {
+      const k = b.dataset.k; if (stage !== "guess") return;
+      if (k === "⌫") typed = typed.slice(0, -1);
+      else if (k === "OK"){ if (!typed) return; return lock(); }
+      else if (typed.length < 3 && !(typed === "" && k === "0")) typed += k;
+      click(600 + typed.length * 120, 0.2, 0.05);
+      head.querySelector(".num").textContent = typed || "?";
+    });
+  };
+  const lock = () => {
+    stage = "locked"; const g = +typed, d = g - truth;
+    keys.innerHTML = ""; headTo("THERE WERE", truth); showDots(true);
+    lockWith(Math.abs(g - truth) / truth * 100, d === 0 ? "Exactly right!" : `${Math.abs(d)} too ${d > 0 ? "many" : "few"}`);
+  };
+  [3, 2, 1].forEach((c, i) => later(() => { headTo("DOTS INCOMING IN", c); click(880, 0.25, 0.04); }, i * 500));
+  later(() => { stage = "flash"; head.innerHTML = `<div class="wide pop" style="font-size:52px;margin-top:22px">LOOK!</div>`; click(1320, 0.35); showDots(true); }, 1500);
+  later(() => { stage = "guess"; showDots(false); headTo("HOW MANY DOTS?", "?"); pad(); }, 1500 + 850);
+}
+
+function colourRound(){
+  const T = [dare.target.h, dare.target.s, dare.target.b];
+  let h = (T[0] + 0.5) % 1, s = 0.25, b = 0.75;
+  const ink = hsb => isLight(hsb) ? "var(--fix)" : "var(--cream)";
+  setBg(css(T));
+  render(`
+    <div class="grow"></div>
+    <div class="wide" style="font-size:clamp(40px,13vw,52px);color:${ink(T)}">REMEMBER<br>THIS<br>COLOUR.</div>
+    <div class="grow"></div>
+    <div class="bar" style="background:${isLight(T) ? "rgba(21,20,19,.18)" : "rgba(255,251,243,.18)"};margin-bottom:30px"><i id="left" style="width:100%;background:${ink(T)};transition:width 3s linear"></i></div>`);
+  requestAnimationFrame(() => requestAnimationFrame(() => { document.getElementById("left").style.width = "0%"; }));
+  later(() => {
+    click(700, 0.3); buzz(15);
+    const slider = (id, label) => `<div class="slider"><div class="lbl" style="font-size:11px">${label}</div><div class="track" id="${id}"><div class="knob"></div></div></div>`;
+    render(`
+      <div style="height:50px"></div>
+      <div class="wide" id="now" style="font-size:34px">NOW MAKE IT.</div>
+      <p id="nowSub" style="font-weight:600;margin-top:-6px">The whole screen is your colour.</p>
+      <div class="grow"></div>
+      <div class="block stack" style="padding:18px;gap:16px">
+        ${slider("sh", "HUE")}${slider("ss", "SATURATION")}${slider("sb", "BRIGHTNESS")}
+        <button class="btn" id="lock">LOCK IT IN 🔒</button>
+      </div>`);
+    const paint = () => {
+      const mine = [h, s, b]; setBg(css(mine));
+      document.getElementById("now").style.color = ink(mine); document.getElementById("nowSub").style.color = ink(mine);
+      const set = (id, v, grad) => { const tr = document.getElementById(id); tr.style.background = grad; const w = tr.clientWidth - 34 - 8; tr.firstElementChild.style.left = (4 + w * v) + "px"; };
+      set("sh", h, `linear-gradient(90deg,${Array.from({length: 13}, (_, i) => css([i / 12, 0.85, 0.95])).join(",")})`);
+      set("ss", s, `linear-gradient(90deg,${css([h, 0, b])},${css([h, 1, b])})`);
+      set("sb", b, `linear-gradient(90deg,${css([h, s, 0])},${css([h, s, 1])})`);
+    };
+    const hook = (id, setV) => {
+      const tr = document.getElementById(id);
+      const at = ev => { const r = tr.getBoundingClientRect(); setV(Math.min(1, Math.max(0, (ev.clientX - r.left - 4 - 17) / (r.width - 34 - 8)))); paint(); };
+      tr.addEventListener("pointerdown", e => { tr.setPointerCapture(e.pointerId); at(e); });
+      tr.addEventListener("pointermove", e => { if (tr.hasPointerCapture(e.pointerId)) at(e); });
+    };
+    hook("sh", v => h = v); hook("ss", v => s = v); hook("sb", v => b = v);
+    paint(); addEventListener("resize", paint);
+    document.getElementById("lock").onclick = () => {
+      const mine = [h, s, b];
+      setBg("var(--paper)");
+      render(`${topBar(`<span class="chip">COLOUR</span>`)}<div style="height:40px"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;height:330px">
+          <div class="block" style="background:${css(T)};position:relative;box-shadow:6px 6px 0 var(--fix)"><span class="chip" style="position:absolute;left:14px;bottom:14px">TARGET</span></div>
+          <div class="block" style="background:${css(mine)};position:relative;box-shadow:6px 6px 0 var(--fix)"><span class="chip" style="position:absolute;left:14px;bottom:14px">YOURS</span></div>
+        </div>`);
+      lockWith(deltaE(T, mine), colourFeedback(T, mine));
+    };
+  }, 3000);
+}
+
+function rhythmRound(){
+  const bpm = dare.target.bpm, iv = 60 / bpm, guide = 4, needed = 8; let taps = [], stage = "listen";
+  render(`
+    ${topBar(`<span class="chip">RHYTHM</span>`)}
+    <div class="ask" style="margin-top:20px">KEEP THE BEAT</div>
+    <div class="target num">${bpm}<span class="wide" style="font-size:26px"> BPM</span></div>
+    <div id="padR" class="block pad grow" style="display:grid;place-items:center;min-height:240px;cursor:pointer" role="button" tabindex="0">
+      <div style="text-align:center"><div class="wide" id="say" style="font-size:24px">LISTEN…</div>
+      <div class="lbl muted" id="sub" style="margin-top:8px">four beats…</div></div></div>
+    <div class="beats" id="dots"></div>`);
+  const dotsEl = document.getElementById("dots"), say = document.getElementById("say"), sub = document.getElementById("sub"), padR = document.getElementById("padR");
+  const showDots = (total, filled) => { dotsEl.innerHTML = Array.from({length: total}, (_, i) => `<i class="${i < filled ? "on" : ""}"></i>`).join(""); };
+  showDots(guide, 0);
+  const t0 = performance.now() + 700;
+  for (let i = 0; i < guide; i++){
+    const at = () => { const wait = t0 + i * iv * 1000 - performance.now(); later(() => { click(1046, 0.6, 0.06); buzz(25); showDots(guide, i + 1);
+      padR.style.background = "var(--fix)"; setTimeout(() => padR.style.background = "", 110); }, Math.max(0, wait)); };
+    at();
+  }
+  later(() => { stage = "play"; say.textContent = "TAP"; sub.textContent = "keep tapping the beat"; showDots(needed, 0); }, 700 + (guide - 1) * iv * 1000 + iv * 0.45 * 1000);
+  const tap = ev => {
+    ev.preventDefault(); if (stage !== "play") return;
+    taps.push(performance.now() / 1000); click(1046, 0.3, 0.05); buzz(10); showDots(needed, taps.length);
+    if (taps.length >= needed){
+      stage = "locked";
+      const gaps = taps.slice(1).map((t, i) => t - taps[i]), mean = gaps.reduce((a, b) => a + b, 0) / gaps.length;
+      const err = gaps.map(g => Math.abs(g - iv)).reduce((a, b) => a + b, 0) / gaps.length / iv * 100, user = 60 / mean, d = user - bpm;
+      say.textContent = `${Math.round(user)} BPM`; sub.textContent = "YOUR TEMPO";
+      lockWith(err, Math.abs(d) < 2 && err > 6 ? "Right tempo, shaky beat" : Math.abs(d) < 1 ? "Locked in" : `${Math.round(Math.abs(d))} BPM too ${d > 0 ? "fast" : "slow"}`);
+    }
+  };
+  padR.addEventListener("pointerdown", tap);
+  padR.addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter") tap(e); });
+}
+
+/* ---------- 3. Result ---------- */
+function result(score, headline){
+  clearTimers();
+  setBg(K.tint);
+  const theirs = dare.score, won = !making && score > theirs, tie = !making && score === theirs;
+  const mineCode = name => codeOf({target: dare.target, score, name: name || null});
+  if (making){
+    render(`
+      ${topBar(`<span class="chip">ONE ROUND · ${K.title}</span>`)}
+      <div class="wide" style="font-size:22px;margin-top:8px">YOU GOT</div>
+      <div><span class="num" id="sc" style="font-size:130px">0</span><span class="lbl muted" style="font-size:20px">/100</span></div>
+      <div class="wide" style="font-size:19px">${esc(headline)}</div>
+      <p style="font-weight:600">Send this exact round to a friend. They play it, then see your ${score}.</p>
+      ${nameField()}
+      <button class="btn" id="send">SEND TO A FRIEND ➤</button>
+      <a class="btn light" href="./">PLAY A NEW ONE ↻</a>
+      ${appPitch()}`);
+  } else {
+    render(`
+      ${topBar(`<span class="chip">DARE · ${K.title}</span>`)}
+      <div class="wide" style="font-size:40px;margin-top:8px">${won ? "YOU WIN." : tie ? "A TIE." : esc(who.toUpperCase()) + " WINS."}</div>
+      <div class="vs">
+        <div class="side ${!won && !tie ? "win" : "lose"}">${!won && !tie ? CROWN : ""}<div class="lbl">${esc(who.toUpperCase())}</div><div class="num">${theirs}</div></div>
+        <div class="side ${won ? "win" : "lose"}">${won ? CROWN : ""}<div class="lbl">YOU</div><div class="num" id="sc">0</div></div>
+      </div>
+      <div class="wide" style="font-size:17px">${esc(headline)} · ${verdict(score)}</div>
+      ${nameField()}
+      <button class="btn" id="send">DARE ${dare.name ? esc(who.toUpperCase()) : "THEM"} BACK ⚡</button>
+      ${appPitch()}`);
+  }
+  // Count the score up, like the apps.
+  const sc = document.getElementById("sc"), t0 = performance.now();
+  const up = () => { const k = Math.min(1, (performance.now() - t0) / 900); sc.textContent = Math.round(score * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(up); };
+  up();
+  setTimeout(() => { sc.textContent = score; }, 1000);   // lands on the score even if animation frames are paused
+  click(won || (making && score >= 70) ? 1320 : 520, 0.4, 0.25);
+  const nameIn = document.getElementById("nm");
+  try { nameIn.value = localStorage.getItem("exactly.dare.name") || ""; } catch(e) {}
+  document.getElementById("send").onclick = async () => {
+    const name = nameIn.value.trim().slice(0, 16);
+    try { localStorage.setItem("exactly.dare.name", name); } catch(e) {}
+    const code = mineCode(name);
+    const url = `${location.origin}${location.pathname}#${code}`;
+    const lines = [];
+    if (!making && dare.name) lines.push(`${dare.name}, I took your dare. Now beat this one 😏`);
+    lines.push(`One round of Exactly 🎯 ${K.title}: ${challenge(dare.target)}.`, `I got ${score}/100. Beat me.`);
+    const text = lines.join("\n");
+    if (navigator.share){ try { await navigator.share({text, url}); return; } catch(e) { if (e && e.name === "AbortError") return; } }
+    try { await navigator.clipboard.writeText(`${text}\n${url}`); toast("LINK COPIED. SEND IT."); }
+    catch(e) { prompt("Copy this and send it:", `${text}\n${url}`); }
+  };
+}
+const nameField = () => `<label class="lbl" style="display:flex;flex-direction:column;gap:6px">YOUR NAME (OPTIONAL)
+  <input id="nm" maxlength="16" autocomplete="nickname" placeholder="So they know who dared them" style="height:50px;border-radius:14px;border:2.5px solid var(--fix);background:var(--cream);padding:0 14px;font:700 17px var(--text);color:var(--fix)"></label>`;
+const appPitch = () => `<div class="block card" style="text-align:left;margin-top:6px">
+  <div class="wide" style="font-size:18px">That was one of nine.</div>
+  <p class="small" style="margin-top:6px">Exactly is nine tiny games a day, the same for everyone: time, colour, angles, counting, rhythm and more. Three minutes.</p>
+  <a class="btn" href="/" style="margin-top:12px;min-height:52px">GET EXACTLY</a></div>`;
+
+intro();
+</script>
+</body>
+</html>
