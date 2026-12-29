@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Exactly: you've been dared</title>
+<meta name="description" content="A friend dared you to five rounds of Exactly. Same five rounds, your turn. Beat their score.">
+<meta name="theme-color" content="#5BD0F2">
+<meta property="og:title" content="You've been dared on Exactly 🎯">
+<meta property="og:description" content="Same 5 rounds. Beat their score. One tap to play.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400..800&display=swap" rel="stylesheet">
+<style>
+:root{--fix:#151413;--cream:#FFFBF3;--paper:#F3EEE3;--tomato:#FF5B37;--sun:#FFC83D;--mint:#2EC892;--sky:#5BD0F2;--blue:#4C86FF;
+  --wide:"Archivo",system-ui,sans-serif;--text:"Inter",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--sky);color:var(--fix);font:16px/1.45 var(--text);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+main{min-height:100%;max-width:460px;margin:0 auto;display:flex;flex-direction:column;gap:16px;
+  padding:calc(env(safe-area-inset-top) + 14px) 22px calc(env(safe-area-inset-bottom) + 22px)}
+.wide{font-family:var(--wide);font-stretch:125%;font-weight:900;line-height:1.02}
+.num{font-family:var(--wide);font-stretch:62%;font-weight:900;font-variant-numeric:tabular-nums;line-height:.9}
+.lbl{font:800 13px var(--wide);font-stretch:125%;letter-spacing:.03em}
+.top{display:flex;align-items:center;gap:10px;min-height:44px}
+.logo{font:900 22px var(--wide);font-stretch:125%;text-decoration:none;color:inherit}
+.chip{display:inline-block;padding:7px 12px;border-radius:99px;border:2px solid var(--fix);background:var(--cream);font:900 11px var(--wide);font-stretch:125%;letter-spacing:.03em;white-space:nowrap}
+.sp{flex:1}
+.block{border:2.5px solid var(--fix);border-radius:24px;background:var(--cream);box-shadow:5px 5px 0 var(--fix);padding:18px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:62px;padding:0 18px;border-radius:18px;border:2.5px solid var(--fix);
+  font:900 17px var(--wide);font-stretch:125%;text-decoration:none;cursor:pointer;box-shadow:4px 4px 0 var(--fix);transition:transform .08s,box-shadow .08s;
+  color:var(--cream);background:var(--fix);user-select:none;-webkit-user-select:none;touch-action:manipulation;text-align:center}
+.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--fix)}
+.btn.light{background:var(--cream);color:var(--fix)}
+.btn.hot{background:var(--tomato);color:var(--fix)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.muted{opacity:.72}
+.grow{flex:1}
+.avatar{width:58px;height:58px;border-radius:50%;border:2.5px solid var(--fix);display:grid;place-items:center;font:900 26px var(--wide);font-stretch:125%;flex:none}
+.who{display:flex;align-items:center;gap:12px}
+.score{display:flex;align-items:baseline;gap:6px}
+.score .num{font-size:128px}
+.dots{display:flex;gap:8px}
+.dots i{flex:1;height:12px;border-radius:6px;border:2px solid var(--fix);background:var(--cream);overflow:hidden;position:relative}
+.dots i b{position:absolute;inset:0 auto 0 0;background:var(--fix)}
+.code{display:flex;align-items:center;gap:10px}
+.code span{font:900 18px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em;flex:1}
+.copy{border:2.5px solid var(--fix);background:var(--paper);border-radius:99px;padding:8px 14px;font:900 12px var(--wide);font-stretch:125%;cursor:pointer;box-shadow:2px 2px 0 var(--fix)}
+.copy:active{transform:translate(2px,2px);box-shadow:none}
+.small{font-size:13.5px}
+.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+</style>
+</head>
+<body>
+<main id="app" aria-live="polite"></main>
+<noscript><p style="padding:24px">Open this link on your phone with Exactly installed, or ask for the code.</p></noscript>
+<script>
+"use strict";
+/* ---------------------------------------------------------------------------------------------
+   Exactly: a five-round dare link. The app writes it as
+     https://mayur7267.github.io/playexactly/d/?i=<dare id>&n=<sender name>#<CODE>
+   CODE is the apps' DareCode (Core/Models/DareCode): 12 characters, 21-bit seed + five 7-bit scores
+   + a 4-bit check. With the app installed the link opens it straight away (universal link / app link);
+   this page is the fallback: one tap opens the app, and the dare id goes along so the sender hears back.
+--------------------------------------------------------------------------------------------- */
+const ALPHA = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+function decode(raw){
+  const up = String(raw || "").toUpperCase();
+  const cand = [];
+  const m = up.match(/[0-9A-Z]{4}-[0-9A-Z]{4}-[0-9A-Z]{4}/); if (m) cand.push(m[0]);
+  cand.push(up.replace(/[^0-9A-Z]/g, ""));
+  for (const c of cand){
+    const s = c.replace(/-/g, "").replace(/O/g, "0").replace(/I/g, "1").replace(/L/g, "1");
+    if (s.length !== 12) continue;
+    let v = 0n, ok = true;
+    for (const ch of s){ const i = ALPHA.indexOf(ch); if (i < 0){ ok = false; break; } v = (v << 5n) | BigInt(i); }
+    if (!ok) continue;
+    const check = v & 15n; v >>= 4n;
+    const scores = [];
+    for (let k = 0; k < 5; k++){ scores.unshift(Number(v & 127n)); v >>= 7n; }
+    const seed = v & 0x1FFFFFn;
+    let c2 = seed; scores.forEach((x, i) => { c2 += BigInt(x) * BigInt(i + 3); });
+    if (scores.some(x => x > 100) || c2 % 16n !== check) continue;
+    const t = s; return {text: `${t.slice(0,4)}-${t.slice(4,8)}-${t.slice(8)}`, scores};
+  }
+  return null;
+}
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const FILLS = ["#FF5B37","#9C7CFF","#FFC83D","#2EC892","#FF94C9","#FF9B30","#5BD0F2","#B9E14B"];
+/** The apps' rival colour: djb2 on the lower-case name, so a friend looks the same everywhere. */
+function fill(name){ let h = 5381; for (const ch of name.toLowerCase()) h = ((h << 5) + h + ch.codePointAt(0)) >>> 0; return FILLS[h % FILLS.length]; }
+
+const q = new URLSearchParams(location.search);
+const id = /^[0-9a-z]{6,24}$/.test(q.get("i") || "") ? q.get("i") : null;
+const name = (q.get("n") || "").trim().slice(0, 16) || null;
+const dare = decode(location.hash.slice(1)) || decode(location.search);
+const ua = navigator.userAgent || "";
+const android = /Android/i.test(ua);
+
+/** One tap into the app, carrying the dare id so the sender hears back. Android: an intent link, so Chrome opens the app. */
+function appLink(){
+  const qs = [id ? `i=${id}` : null, name ? `n=${encodeURIComponent(name)}` : null].filter(Boolean).join("&");
+  const path = `dare/${dare.text}${qs ? "?" + qs : ""}`;
+  if (android) return `intent://${path}#Intent;scheme=exactly;package=com.apticks.exactly;S.browser_fallback_url=${encodeURIComponent(location.origin + location.pathname.replace(/d\/?$/, ""))};end`;
+  return `exactly://${path}`;
+}
+
+const app = document.getElementById("app");
+if (!dare){
+  app.innerHTML = `
+    <div class="top"><a class="logo" href="../">EXACTLY.</a><span class="sp"></span><span class="chip">DARE</span></div>
+    <div class="grow"></div>
+    <div class="wide" style="font-size:44px">THIS LINK LOST ITS DARE.</div>
+    <p style="font-size:18px;font-weight:600">Part of it got cut off. Ask your friend to send it again, or open Exactly and tap Dare to start your own.</p>
+    <div class="grow"></div>
+    <a class="btn" href="../">GET EXACTLY</a>`;
+} else {
+  const total = dare.scores.reduce((a, b) => a + b, 0);
+  const who = name || "A friend";
+  app.innerHTML = `
+    <div class="top"><a class="logo" href="../">EXACTLY.</a><span class="sp"></span><span class="chip">5-ROUND DARE</span></div>
+    <div class="who" style="margin-top:6px">
+      <div class="avatar pop" style="background:${fill(who)}">${esc(who.slice(0, 1).toUpperCase())}</div>
+      <div class="wide" style="font-size:26px">${esc(who.toUpperCase())} DARED YOU.</div>
+    </div>
+    <div class="block">
+      <div class="lbl muted">SCORE TO BEAT</div>
+      <div class="score"><span class="num">${total}</span><span class="lbl muted" style="font-size:22px">/ 500</span></div>
+      <div class="dots" aria-hidden="true">${dare.scores.map(s => `<i><b style="width:${s}%"></b></i>`).join("")}</div>
+      <p class="small" style="margin:12px 0 0;font-weight:600">The exact same five rounds ${esc(who)} played. Time, colour, angles and more. About a minute.</p>
+    </div>
+    <div class="grow"></div>
+    <a class="btn hot" id="open" href="${appLink()}">OPEN IN EXACTLY ⚡</a>
+    <a class="btn light" href="../">NO APP YET? GET EXACTLY</a>
+    <div class="code">
+      <span>${dare.text}</span>
+      <button class="copy" id="copy">COPY CODE</button>
+    </div>
+    <p class="small muted" style="margin:-8px 0 0">On an older version? Copy the code, open Exactly, tap Dare and paste.</p>`;
+  document.getElementById("copy").onclick = async (e) => {
+    try { await navigator.clipboard.writeText(dare.text); e.target.textContent = "COPIED ✓"; }
+    catch(err) { prompt("Copy this code:", dare.text); }
+  };
+}
+</script>
+</body>
+</html>

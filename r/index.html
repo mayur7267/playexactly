@@ -285,6 +285,13 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">"
 function setBg(c){ document.body.style.setProperty("--bg", c); }
 function render(html){ app.innerHTML = `<div class="stack grow fade">${html}</div>`; }
 function toast(t){ const el = document.createElement("div"); el.className = "toast"; el.textContent = t; document.body.appendChild(el); setTimeout(() => el.remove(), 2200); }
+/** One tap into the app with this round, carrying the dare id (?i=) so the sender hears back. Android: an intent link. */
+function appLink(){
+  const id = new URLSearchParams(location.search).get("i");
+  const path = `round/${codeOf(dare)}${id && /^[0-9a-z]{6,24}$/.test(id) ? "?i=" + id : ""}`;
+  if (/Android/i.test(navigator.userAgent || "")) return `intent://${path}#Intent;scheme=exactly;package=com.apticks.exactly;S.browser_fallback_url=${encodeURIComponent(location.href)};end`;
+  return `exactly://${path}`;
+}
 const topBar = right => `<div class="top"><a class="logo" href="../">EXACTLY.</a><span class="sp"></span>${right || ""}</div>`;
 
 /* ---------- 1. Intro ---------- */
@@ -303,12 +310,13 @@ function intro(){
     <p style="font-size:19px;font-weight:600">${esc(challenge(dare.target))}. ${K.web ? K.how : ""}</p>
     <div class="grow"></div>
     ${K.web ? `<button class="btn" id="go">GO →</button>
+      ${making ? "" : `<a class="btn light" href="${appLink()}">GOT EXACTLY? PLAY IN THE APP</a>`}
       <p class="small muted" style="text-align:center">Same question ${making ? "your friend will get" : `${esc(who)} had`}. About ten seconds.</p>`
     : `<div class="block card" style="text-align:left">
         <div class="wide" style="font-size:18px">This one needs the app.</div>
         <p class="small" style="margin-top:6px">${dare.target.kind === "tilt" ? "It uses your phone's motion sensor." : "It needs drawing the web can't score as fairly."} The other five games play right here.</p>
       </div>
-      <a class="btn" href="exactly://round/${codeOf(dare)}">OPEN IN EXACTLY</a>
+      <a class="btn" href="${appLink()}">OPEN IN EXACTLY</a>
       <a class="btn light" href="../">GET EXACTLY</a>`}
   `);
   const go = document.getElementById("go");
